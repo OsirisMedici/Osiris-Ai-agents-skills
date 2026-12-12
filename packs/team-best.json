@@ -1,0 +1,36 @@
+{
+  "name": "team-best",
+  "title": "Team best pack",
+  "description": "Curated pack of Osiris's highest-leverage engineering, design, writing, QA, and marketing skills for Claude Code, Codex, and Cursor.",
+  "targets": [
+    "claude",
+    "codex",
+    "cursor"
+  ],
+  "skills": [
+    "80-20-next",
+    "babysit-pr",
+    "chat-rescue",
+    "client-research",
+    "council",
+    "excalidraw-diagram",
+    "file-pr",
+    "full-flow",
+    "gap-check",
+    "hallmark",
+    "hooks",
+    "leaving-pr-comments",
+    "meta-ads-insights",
+    "modernize",
+    "osiris-skills-sync",
+    "pick-ui-library",
+    "product-motion",
+    "scale-design-toolkit",
+    "send-confidence",
+    "ship-to-95",
+    "takeover",
+    "unslop",
+    "verify",
+    "visible-test"
+  ]
+}

@@ -1555,7 +1555,7 @@
     "path": "skills/tools/osiris-skills-sync",
     "files": {
       "SKILL.md": {
-        "sha256": "8215a58a087244bb69e73b08741bc6460714df52e9914bc512f77bffd81dc958",
+        "sha256": "e3645bc46de2f1c8b12308205a512f2b62cb8c49620eb3f97629671ce4649d8b",
         "executable": false
       },
       "agents/openai.yaml": {
@@ -1563,8 +1563,8 @@
         "executable": false
       },
       "scripts/sync.py": {
-        "sha256": "2b88d610c1ebf7dff7fdf59b90c361b95bd772d34f3470421fcbca7eaa57f984",
-        "executable": false
+        "sha256": "dda2983dfd172f34a961735b936f9254c08aeddc74372b76129b721a64b158a1",
+        "executable": true
       }
     }
   },
@@ -1903,6 +1903,15 @@
       }
     }
   },
+  "send-confidence": {
+    "path": "skills/operations/send-confidence",
+    "files": {
+      "SKILL.md": {
+        "sha256": "3fdbb3dd1d64644215ed2f8e34ecffc931573e467df5262a3f066c83c199fbdd",
+        "executable": false
+      }
+    }
+  },
   "ship-live": {
     "path": "skills/engineering/ship-live",
     "files": {
@@ -1912,6 +1921,15 @@
       },
       "agents/openai.yaml": {
         "sha256": "4547521b325de1908b36f687698b2381ce31d29a300bfa66a80d4aae3bffdd2f",
+        "executable": false
+      }
+    }
+  },
+  "ship-to-95": {
+    "path": "skills/engineering/ship-to-95",
+    "files": {
+      "SKILL.md": {
+        "sha256": "635a211a2ae44e540b9779cc75be98ef03ee006a75c27340e1f1041d50e0c0bf",
         "executable": false
       }
     }
@@ -3841,7 +3859,7 @@
         "executable": false
       },
       "SKILL.md": {
-        "sha256": "af42812182510744a3eacafd368773e6157f45903a7968deea159d6cd7f02d11",
+        "sha256": "09a6cd7ac9e75ef7316368878382ba95757eed48c77862127a362565ce951332",
         "executable": false
       },
       "agents/openai.yaml": {
@@ -3931,6 +3949,19 @@
       },
       "references/profiles/radhika.md": {
         "sha256": "fd7469a673d68aa72b89e9b26f980e1276f45a6fac83326794a4c99014fe0d46",
+        "executable": false
+      }
+    }
+  },
+  "visible-test": {
+    "path": "skills/engineering/visible-test",
+    "files": {
+      "SKILL.md": {
+        "sha256": "dbba55e5f276f511e9433e2ce3668b222161042be8e543800db2b56a9ceaf42c",
+        "executable": false
+      },
+      "agents/openai.yaml": {
+        "sha256": "86429405c0be4fdec6e3770bf76f8598ebba04dc93e4d7b3538567daf1d8265d",
         "executable": false
       }
     }

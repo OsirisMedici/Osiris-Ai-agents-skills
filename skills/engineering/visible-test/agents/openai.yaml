@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visible app test"
+  short_description: "Fast visible walkthrough of the latest changed features"
+  default_prompt: "Use $visible-test for a fast walkthrough of every feature in the latest delivered change set in the visible in-app Browser, verify each primary workflow, and report concise results and limits."
