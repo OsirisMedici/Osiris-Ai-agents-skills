@@ -1,0 +1,6 @@
+interface:
+  display_name: "Polish"
+  short_description: "End-to-end UI design, redesign, and visual polish with taste anchors, 3-way arena, Light-mode proof, and zero-slop audit"
+  default_prompt: "Use $polish to anchor visual taste, run a 3-candidate arena, strip visual slop, and verify Light-mode before/after proof."
+policy:
+  allow_implicit_invocation: true

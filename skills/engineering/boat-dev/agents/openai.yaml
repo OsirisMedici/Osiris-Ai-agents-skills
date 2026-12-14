@@ -1,0 +1,4 @@
+interface:
+  display_name: "Boat.dev development"
+  short_description: "Build and test projects in Boat.dev sandboxes"
+  default_prompt: "Use $boat-dev to continue this project in a Boat.dev sandbox."

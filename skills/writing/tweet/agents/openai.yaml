@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tweet"
+  short_description: "Draft and refine Osiris's personal-brand X posts directly in x.com and learn from every post"
+  default_prompt: "Use $tweet to turn what I'm working on into a high-signal X post or thread and draft it directly in X."

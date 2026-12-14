@@ -1,6 +1,6 @@
 ---
 name: osiris-skills-sync
-description: Install and update skills from Osiris's GitHub skills library and push reviewed local skill additions or updates. Use when syncing curated team packs like team-best across Claude Code, Codex, and Cursor, syncing across computers, or publishing skills to the Osiris AI Skills repo.
+description: "Sync curated skill packs with OsirisMedici/Osiris-Ai-agents-skills or publish reviewed local skill updates across Claude Code, Codex, and Cursor."
 ---
 
 # Sync Osiris's skills

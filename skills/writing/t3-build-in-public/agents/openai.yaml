@@ -1,0 +1,4 @@
+interface:
+  display_name: "T3 Build in Public"
+  short_description: "Talk through T3 Code work and draft X posts that tag @t3dotcodes"
+  default_prompt: "Use $t3-build-in-public to help me share my latest T3 Code work on X."

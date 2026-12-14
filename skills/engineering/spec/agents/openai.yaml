@@ -1,0 +1,6 @@
+interface:
+  display_name: "Spec"
+  short_description: "Turn a rough idea or voice note into a sharp 4-Line Kickoff Card before coding"
+  default_prompt: "Use $spec to turn this idea into a 4-Line Kickoff Card and wait for approval before coding."
+policy:
+  allow_implicit_invocation: true

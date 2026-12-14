@@ -1,6 +1,6 @@
 ---
 name: sweep
-description: Run an end-of-day Sweep across MacBook memory and storage, Crucial X6, Hostinger VPS, Ocean, GitHub, Linear, Feedback and software updates. Show visual Before/After diagrams with exact projected space and honest RAM gains, ask once for approval, then execute and verify everything.
+description: "End-of-day cleanup across MacBook RAM/storage, Crucial X6, Hostinger VPS, Ocean, GitHub, Linear, and Feedback. Show Before/After numbers, get approval once, execute and verify."
 ---
 
 # Sweep (visual-first full-stack end-of-day & rescue)
@@ -41,7 +41,7 @@ Launch ALL read-only inspections in **one parallel wave**:
    *(Run `storage_inventory.py` only if disk space is tight and `reclaim.json` did not explain the main consumers.)*
 2. **Active T3 threads:** call `t3-code` `t3_thread_list` (`statuses: ["running","waiting","starting","queued","preparing"]` and `settled: false`) so active chats, their worktrees, and their Ocean sandboxes are always protected.
 3. **Crucial X6** (see [references/storage-and-ssd.md](references/storage-and-ssd.md)): `diskutil info "/Volumes/Crucial X6"`, `df -h`, and quick `find` for ExFAT bloat (`node_modules`, `.next`, `dist`, `.venv`, `target`). Unplugged SSD is reported unavailable, not blocking.
-4. **Hostinger VPS (`vps-1`)** (see [references/vps-and-ocean.md](references/vps-and-ocean.md)): resolve `osiris-vps` via Tailscale, run `df`, `free -h`, `swapon --show`, `docker system df`, `docker ps -a`, `systemctl is-active osiris-development.service`, and `~/.codex/skills/vps-storage-audit/scripts/audit.py` read-only.
+4. **Hostinger VPS (`vps-1`)** (see [references/vps-and-ocean.md](references/vps-and-ocean.md)): resolve `<vps-tailscale-host>` via Tailscale, run `df`, `free -h`, `swapon --show`, `docker system df`, `docker ps -a`, `systemctl is-active osiris-development.service`, and `~/.codex/skills/vps-storage-audit/scripts/audit.py` read-only.
 5. **Ocean (`Boat.dev`)**: `BOAT_NO_UPDATE=1 boat list --json` and `BOAT_NO_UPDATE=1 boat limits --json`.
 6. **Trackers & Proof of Work:** call Linear `list_issues` (`updatedAt: "-P3D"`) and cross-check open GitHub PRs from `workspace.json` (`open_github_prs`) for stale `Triage`/`Ideas` statuses, missing PR links, or missing visual proof screenshots (per `~/.config/osiris-agent-rules/linear-vs-feedback.md` and `always-include-images.md`). Check Feedback by Scale only if client delivery/agency ops tasks were touched today.
 

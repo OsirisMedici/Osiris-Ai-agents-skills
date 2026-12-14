@@ -1,11 +1,11 @@
 ---
 name: visible-test
-description: Run a fast visible walkthrough of every feature in the latest delivered change set through the in-app Browser. Use after coding to exercise primary workflows and report observed results. Deep acceptance and whole-app coverage require explicit scope.
+description: "Opt-in visible in-app Browser walkthrough (open: true, Default profile) of delivered changes so Osiris can watch. Use ONLY when Osiris explicitly invokes $visible-test or asks to watch."
 ---
 
 # Visible app test
 
-Let the user visually scan the latest delivered changes while the agent exercises them at the fastest reliable pace. The default is a quick walkthrough, with one meaningful normal path through every changed feature. The visible interaction is the main deliverable.
+Let Osiris visually scan the latest delivered changes while the agent exercises them at the fastest reliable pace. The default is a quick walkthrough, with one meaningful normal path through every changed feature. The visible interaction is the main deliverable.
 
 ## Start the walkthrough promptly
 
@@ -13,15 +13,15 @@ Let the user visually scan the latest delivered changes while the agent exercise
 - Reuse the known preview URL, tab, build context, feature list and acceptance inventory from coding or the handoff. Keep a short checklist of changed features and their expected outcomes. Read only missing instructions or facts; use a targeted diff or source lookup to fill gaps. Avoid rebuilding an inventory that already exists.
 - State the target and test-data boundary in one sentence, then begin visible interaction. Inventory formatting, extensive source review and report creation must not delay the first feature. Group features by shared entry point to reduce navigation.
 - Confirm app identity and use available build evidence to connect the served app to the delivery. A URL query parameter alone does not prove the revision. Record uncertain build identity and qualify results; a missing or mismatched feature cannot pass for the intended build.
-- If the target or change set is still missing after focused discovery, ask only for that missing context. Proceed with independently identifiable coverage while waiting.
+- If the target or change set is still missing after focused discovery, ask only for that missing context through the native question-input feature. Proceed with independently identifiable coverage while waiting.
 
-## Keep the app visible
+## Browser execution (visible in-app Browser required)
 
-Use the session's supported in-app Browser tools. Discover their current API and read required documentation once per session, reusing it until the API or session changes. Follow applicable preview, host and browser-profile rules.
+Always run `$visible-test` live inside the session's **visible in-app Browser** (`preview_open` with `open: true` and persistent `Default` profile) so Osiris can watch every step in real time. Never pass `open: false`, never hide the run in a background/off-screen tab, and never substitute a headless browser (Playwright/Puppeteer) for `$visible-test` — watching the live walkthrough in the in-app Browser is the whole point of this skill.
 
-Keep the in-app Browser visible throughout interaction and verification. Open new tabs visibly and explicitly show a reused hidden tab before interacting. One operator owns the tab. Continue in this chat unless the user explicitly requests another chat.
+Discover the in-app Browser's current API once per session and reuse it until the API or session changes. Follow applicable preview, host and browser-profile rules. Prefer real visible browser actions (`preview_act` click, hover, double-click, scroll, type, and `preview_open` with `open: true`) over invisible `preview_evaluate` clicks so Osiris can see the UI respond live.
 
-If required interaction, inspection or capture capabilities are unavailable, report the exact limitation and retain the useful app tab for handoff. Personal Chrome, external or headless browsers, shell-driven browser automation and OS-browser fallbacks are outside this workflow. Source, HTTP and unit checks may support findings but cannot substitute for observed UI behavior.
+One operator owns the tab. Continue in this chat unless the user explicitly requests another chat. If the in-app Browser tool itself is unavailable or fails to show the tab, report the exact limitation and retain the useful app tab for handoff. Never automate Osiris's personal Chrome browser. Source, HTTP and unit checks may support findings but cannot substitute for observed UI behavior.
 
 ## Exercise every changed feature
 
@@ -39,7 +39,7 @@ Finish when every changed feature has an observed result or a specific unresolve
 - Reuse tab handles and precise known controls. Batch short deterministic sequences in one tool call when the supported API permits, such as filling known fields and submitting. Check the resulting state at meaningful boundaries. Observe asynchronous navigation or a new dialog before entering its controls.
 - Use targeted visible text or DOM/AX state for outcome checks. Use screenshots for visual questions, meaningful feature-group milestones and failures. Reuse an observation that already proves the result; avoid duplicate full-page dumps or captures after each input.
 - Stop a batch on an unexpected state, missing control or no-op. Inspect the affected area, retarget from fresh state, then resume. Use supported state-based waits when needed; avoid arbitrary sleeps and blind retries. Record repeated state loss as a possible bug.
-- Keep the resulting feature state visible during its outcome check so the user can scan it. Do not pause for approval between authorized routine steps or add artificial viewing delays.
+- Capture concise screenshots at meaningful milestones so Osiris can review results afterward. Do not pause for approval between authorized routine steps, ask him to watch, or add artificial viewing delays.
 - Narrate only the feature group, a material finding or a blocker. Keep sustained-work updates concise and at least once per minute. Do not narrate each click, display planning tables or promise an unmeasured speed multiplier.
 
 ## Preserve data and authorization
@@ -54,7 +54,7 @@ Restore temporary settings, roles and access exceptions within the authorized te
 
 For an explicit deep acceptance or full regression request, preserve the acceptance rubric and exercise its applicable variants, invalid/empty/unavailable states, permissions, recovery and supported layouts. Add targeted checks during a quick run when the actual change or observed failure warrants them, and state the reason briefly. A change to permissions, for example, needs the affected allowed and denied paths even in a quick walkthrough.
 
-Deep acceptance stays within the requested components unless the user asks for the whole app. For a whole-app request, establish the finite inventory from current routes and implemented features, then track it to completion. Breadth and depth are separate choices; a quick whole-app walkthrough still exercises every inventoried feature's primary path. Retain existing acceptance criteria without claiming the quick run completed unexercised cases.
+Deep acceptance stays within the requested components unless Osiris asks for the whole app. For a whole-app request, establish the finite inventory from current routes and implemented features, then track it to completion. Breadth and depth are separate choices; a quick whole-app walkthrough still exercises every inventoried feature's primary path. Retain existing acceptance criteria without claiming the quick run completed unexercised cases.
 
 ## Leave a compact, honest result
 

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Build"
+  short_description: "Scope, build in Ocean, verify deterministically, review adversarially, ship PR, and clean up end-to-end"
+  default_prompt: "Use $build to scope, implement in Ocean, verify deterministically, review adversarially, open and babysit the PR, and clean up."
+policy:
+  allow_implicit_invocation: true

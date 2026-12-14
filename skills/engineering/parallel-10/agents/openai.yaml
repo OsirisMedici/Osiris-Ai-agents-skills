@@ -1,0 +1,4 @@
+interface:
+  display_name: "Parallel 10"
+  short_description: "Run ten focused subagents inside one chat"
+  default_prompt: "Use $parallel-10 to split this task among ten in-chat subagents, integrate their work and verify the result."

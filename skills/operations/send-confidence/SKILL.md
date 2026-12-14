@@ -1,6 +1,6 @@
 ---
 name: send-confidence
-description: Score any client-facing or external deliverable (spreadsheet, report, doc, email, message, deck, or page) on a rigorous 0-100 send-readiness rubric before sending. Use whenever the user asks for a confidence score, confidence metric out of 100, "how confident are you to send this", "is this ready to send", or invokes send-confidence.
+description: "Score any client-facing or external deliverable (doc, email, deck, sheet, message) on a 0-100 send-readiness rubric before sending. Use for \"confidence score\" or \"ready to send\"."
 ---
 
 # Send Confidence Audit (0–100)
@@ -45,5 +45,5 @@ Keep the audit concise and decision-ready:
 
 1. **Score & Verdict:** `XX / 100 — <Decision Band>` + one-sentence bottom line.
 2. **Rubric Breakdown Table:** `Dimension | Score | Notes / Evidence` (6 rows + Total).
-3. **Deductions & How to Reach 95+:** Bullet list of every deduction (`-N pts`, `Blocker` or `Non-blocker caveat`, exact reason, and the fastest fix if the user wants to close it).
+3. **Deductions & How to Reach 95+:** Bullet list of every deduction (`-N pts`, `Blocker` or `Non-blocker caveat`, exact reason, and the fastest fix if Osiris wants to close it).
 4. **Recommendation:** Clear binary call — **Send now** (with optional disclosure line if relevant) or **Hold & fix X first**.

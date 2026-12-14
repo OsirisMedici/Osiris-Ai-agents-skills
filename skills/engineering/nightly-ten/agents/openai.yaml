@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nightly Ten"
+  short_description: "Find ten ways to transform what the product can do"
+  default_prompt: "Use $nightly-ten to review this whole chat and product, assume every bug is fixed, and propose ten new capabilities or whole workflows to retire with scored milestones."
