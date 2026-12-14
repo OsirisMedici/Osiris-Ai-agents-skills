@@ -3425,6 +3425,55 @@
       }
     }
   },
+  "sweep": {
+    "path": "skills/operations/sweep",
+    "files": {
+      "SKILL.md": {
+        "sha256": "f5bbe29a026cfc134285f7ad4a834d371af80670bddb276b35498bd4dd1e09be",
+        "executable": false
+      },
+      "agents/openai.yaml": {
+        "sha256": "b60ab1f7436299af0924699f449152593420f13f69e9454f9934f4c6702cf4bf",
+        "executable": false
+      },
+      "references/code-issues-and-updates.md": {
+        "sha256": "e006478911c383f789364bb1c5978f7f99951c9f6fe42ff17863bbab1656f00e",
+        "executable": false
+      },
+      "references/storage-and-ssd.md": {
+        "sha256": "7e510ba147c29237fe645d512c3fef63b180774d3bd916405ecc0065fc25b51d",
+        "executable": false
+      },
+      "references/visual-dashboard.md": {
+        "sha256": "0939f4a37ac8a743287f55a72f2bae90fedf8d2a81576d2e459e1ca62d007ba7",
+        "executable": false
+      },
+      "references/vps-and-ocean.md": {
+        "sha256": "3fdd97a8463451a227d87515ae3280e964e3463eee5c6a7621d5157c86a101ec",
+        "executable": false
+      },
+      "scripts/deep_reclaim_scan.py": {
+        "sha256": "9eb200317b4329386a24c3c02285096d0538335a9caef2cde0cb4b450ac265e7",
+        "executable": true
+      },
+      "scripts/render_visual.py": {
+        "sha256": "028b3f21568d9753a7612be7be2a63e0a6c037cd4735a7be4a3f7ba688309be0",
+        "executable": true
+      },
+      "scripts/snapshot.py": {
+        "sha256": "bae5e310515dc7cda23ade3e0389f7c08e567af638d9a317c013f6a55e9db631",
+        "executable": false
+      },
+      "scripts/storage_inventory.py": {
+        "sha256": "b932cda8465aeb4249f71d8b421d01bfc1c370073670301e04a4e0a33da1c324",
+        "executable": false
+      },
+      "scripts/workspace_audit.py": {
+        "sha256": "444e8e52936d8379ff8e1b6e503ac3ca90c393ef3544b45c821930058d446f2c",
+        "executable": true
+      }
+    }
+  },
   "takeover": {
     "path": "skills/engineering/takeover",
     "files": {

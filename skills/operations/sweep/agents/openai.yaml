@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sweep"
+  short_description: "Run a visual end-of-day Sweep across Mac, SSD, VPS, Ocean, GitHub and Linear"
+  default_prompt: "Use $sweep for my full evening check. Show visual Before/After diagrams with exact space and honest RAM numbers, ask once before making changes, then verify everything."
