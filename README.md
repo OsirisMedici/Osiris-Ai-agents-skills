@@ -57,7 +57,7 @@ What this does:
 ## Catalog
 
 <!-- skill-catalog:begin -->
-108 skills across 10 categories. Click **Open skill** to read its instructions and requirements.
+126 skills across 10 categories. Click **Open skill** to read its instructions and requirements.
 
 ### Creative and product design
 
@@ -78,6 +78,7 @@ What this does:
 | `osiris-brand` | Develop personal posts and threads using the author's supplied voice, context and feedback. | [Open skill](skills/creative/osiris-brand/SKILL.md) |
 | `osiris-tweets` | Draft personal tweets from real observations and refine them using the author's feedback. | [Open skill](skills/creative/osiris-tweets/SKILL.md) |
 | `pitch-deck-pdf` | Create an editable marketing pitch deck and visually verified PDF from a supplied brief. | [Open skill](skills/creative/pitch-deck-pdf/SKILL.md) |
+| `polish` | Run an end-to-end UI design and visual polish workflow using taste anchors, 3-candidate arena exploration, Light-mode proof, and zero-slop verification. | [Open skill](skills/creative/polish/SKILL.md) |
 | `product-motion` | Design and implement UI animation that explains state changes and supports the user's task. | [Open skill](skills/creative/product-motion/SKILL.md) |
 | `reference` | Decode a visual reference into a reusable blueprint and a prompt with chosen content substitutions. | [Open skill](skills/creative/reference/SKILL.md) |
 | `scale-cinematic-web` | Design a cinematic marketing hero or landing-page section that fits the project's brand. | [Open skill](skills/creative/scale-cinematic-web/SKILL.md) |
@@ -96,18 +97,28 @@ What this does:
 
 | Skill | What it does | |
 | --- | --- | --- |
+| `arena` | Spawn parallel candidates on the same task, pick the strongest base, and graft the best parts of the losers into it. | [Open skill](skills/engineering/arena/SKILL.md) |
 | `babysit-pr` | Monitor a pull request, resolve review findings and follow its required checks. | [Open skill](skills/engineering/babysit-pr/SKILL.md) |
+| `blast-radius` | Trace what a change could break beyond the diff and prove safety by running real code. | [Open skill](skills/engineering/blast-radius/SKILL.md) |
+| `boat-dev` | Develop, build, test, and preview a project inside an isolated Boat.dev sandbox with GitHub handoff. | [Open skill](skills/engineering/boat-dev/SKILL.md) |
+| `build` | Run an end-to-end feature workflow from scope check through Ocean build, deterministic verification, adversarial review, PR, and cleanup. | [Open skill](skills/engineering/build/SKILL.md) |
 | `council` | Collect independent reviews from three model providers and reconcile their findings. | [Open skill](skills/engineering/council/SKILL.md) |
 | `file-pr` | Open a concise pull request describing the problem, change and verification. | [Open skill](skills/engineering/file-pr/SKILL.md) |
+| `fix-bug` | Run an end-to-end bugfix workflow from minimal reproduction and root-cause diagnosis through a permanent regression guardrail and PR. | [Open skill](skills/engineering/fix-bug/SKILL.md) |
 | `full-flow` | Carry a software outcome through clarification, specification, implementation, review and delivery. | [Open skill](skills/engineering/full-flow/SKILL.md) |
 | `full-send` | Complete authorized development through testing, review and a merged pull request. | [Open skill](skills/engineering/full-send/SKILL.md) |
 | `full-stop` | Complete development and review, then leave the pull request ready for the user to merge. | [Open skill](skills/engineering/full-stop/SKILL.md) |
+| `grill-me` | Run a relentless spec interview to sharpen a plan, architecture, or migration before coding. | [Open skill](skills/engineering/grill-me/SKILL.md) |
+| `interrogate` | Challenge changes from independent review angles to surface blind spots, edge cases, and regressions before shipping. | [Open skill](skills/engineering/interrogate/SKILL.md) |
 | `leaving-pr-comments` | Write actionable GitHub review comments with the context needed to assess each finding. | [Open skill](skills/engineering/leaving-pr-comments/SKILL.md) |
 | `modernize` | Update an older pull request against its current base and resolve resulting conflicts. | [Open skill](skills/engineering/modernize/SKILL.md) |
+| `nightly-ten` | Propose ten high-leverage product or workflow leaps from the current repo and chat, then build and verify approved ideas. | [Open skill](skills/engineering/nightly-ten/SKILL.md) |
+| `parallel-10` | Coordinate ten focused subagents in waves on one Ocean machine after a verified spec, verifier, and file-ownership map exist. | [Open skill](skills/engineering/parallel-10/SKILL.md) |
 | `pick-ui-library` | Choose a UI library after checking the project's existing dependencies and interaction needs. | [Open skill](skills/engineering/pick-ui-library/SKILL.md) |
 | `ship-live` | Deploy the intended release to its official app and verify the changed live workflow. | [Open skill](skills/engineering/ship-live/SKILL.md) |
 | `ship-to-95` | Benchmark delivered work against top reference apps and iterate until every dimension reaches at least 95 out of 100. | [Open skill](skills/engineering/ship-to-95/SKILL.md) |
 | `sol-loop` | Review code with a Sol reviewer, resolve substantive findings and recheck affected changes. | [Open skill](skills/engineering/sol-loop/SKILL.md) |
+| `spec` | Turn a rough idea or voice note into a sharp 4-Line Kickoff Card before editing code. | [Open skill](skills/engineering/spec/SKILL.md) |
 | `takeover` | Inspect and continue existing work on a pull request, branch or agent handoff. | [Open skill](skills/engineering/takeover/SKILL.md) |
 | `visible-test` | Run a fast visible browser walkthrough of every changed feature and report verified pass or fail results. | [Open skill](skills/engineering/visible-test/SKILL.md) |
 
@@ -139,6 +150,7 @@ These three older workflows are retained for reference. Use [creative](skills/cr
 | Skill | What it does | |
 | --- | --- | --- |
 | `ads-to-calls` | Map ad campaigns to lead callers, calling hours, scripts and sales feedback. | [Open skill](skills/marketing/ads-to-calls/SKILL.md) |
+| `campaign-blueprint` | Build, audit, or upgrade a client ad campaign in Eden using the 8-board Freeform Campaign Blueprint workflow. | [Open skill](skills/marketing/campaign-blueprint/SKILL.md) |
 | `client-research` | Build a sourced client research folder covering the company, market, audience and marketing gaps. | [Open skill](skills/marketing/client-research/SKILL.md) |
 
 ### Meta advertising
@@ -156,6 +168,7 @@ These three older workflows are retained for reference. Use [creative](skills/cr
 | `browser-fastpath` | Save a verified browser workflow so an agent can repeat it with fewer steps. | [Open skill](skills/operations/browser-fastpath/SKILL.md) |
 | `chat-rescue` | Read a stuck chat and explain the decision needed to move it forward. | [Open skill](skills/operations/chat-rescue/SKILL.md) |
 | `clean-pinned-tasks` | Review pinned Codex chats and unpin inactive items while preserving protected work. | [Open skill](skills/operations/clean-pinned-tasks/SKILL.md) |
+| `client-ops` | Pull live WhatsApp, Raven CRM, and Feedback context into a 30-second brief and draft a copy-paste reply without sending. | [Open skill](skills/operations/client-ops/SKILL.md) |
 | `client-update` | Record a client interaction across its existing wiki, working memory and active notes. | [Open skill](skills/operations/client-update/SKILL.md) |
 | `cockpit` | Combine current tasks, calendars and workspace notes into one daily operations page. | [Open skill](skills/operations/cockpit/SKILL.md) |
 | `end-of-day` | Review completed commitments and prepare tomorrow's ranked priorities in the existing workspace. | [Open skill](skills/operations/end-of-day/SKILL.md) |
@@ -180,6 +193,8 @@ These three older workflows are retained for reference. Use [creative](skills/cr
 | `right-now` | Use the current time, planning calendar and live tasks to suggest useful next actions. | [Open skill](skills/operations/right-now/SKILL.md) |
 | `scalehq` | Audit and repair links between GitHub issues and the correct Feedback boards and tasks. | [Open skill](skills/operations/scalehq/SKILL.md) |
 | `send-confidence` | Score any client-facing or external deliverable from 0 to 100 with hard caps before sending. | [Open skill](skills/operations/send-confidence/SKILL.md) |
+| `sweep` | Run an end-of-day cleanup across MacBook RAM and storage, external archive drive, VPS, Ocean, GitHub, Linear, and Feedback with Before/After verification. | [Open skill](skills/operations/sweep/SKILL.md) |
+| `team-ea` | Run an internal team WhatsApp EA workflow via wacli to scan chats and voice notes, report open items, and execute authorized follow-ups. | [Open skill](skills/operations/team-ea/SKILL.md) |
 | `team-standup` | Read a selected Slack standup channel and summarize each person's latest update. | [Open skill](skills/operations/team-standup/SKILL.md) |
 | `therapy` | Offer a slower reflective conversation when the user explicitly wants emotional support. | [Open skill](skills/operations/therapy/SKILL.md) |
 | `training` | Record a training partner, the SOP being developed and concrete learning outcomes. | [Open skill](skills/operations/training/SKILL.md) |
@@ -198,6 +213,7 @@ These three older workflows are retained for reference. Use [creative](skills/cr
 | `80-20-next` | Turn a chat's latest results into three ranked next steps with prompts ready to paste. | [Open skill](skills/tools/80-20-next/SKILL.md) |
 | `cli-hub-meta-skill` | Find agent-friendly command line tools for a requested professional workflow. | [Open skill](skills/tools/cli-hub-meta-skill/SKILL.md) |
 | `gap-check` | Score delivered work against its original plan or inspiration and explain the gaps, causes and fixes. | [Open skill](skills/tools/gap-check/SKILL.md) |
+| `handoff` | Compact a long or noisy thread into a 1-page brief and launch a fresh T3 Code chat without settling the old thread. | [Open skill](skills/tools/handoff/SKILL.md) |
 | `new-chat` | Launch one independent chat with a focused handoff and leave its follow-up there. | [Open skill](skills/tools/new-chat/SKILL.md) |
 | `osiris-skills-sync` | Install and update this library or curated packs across Claude Code, Codex and Cursor, or publish reviewed additions. | [Open skill](skills/tools/osiris-skills-sync/SKILL.md) |
 | `usage` | Read Claude usage limits and reset times through the user's authorized signed-in account. | [Open skill](skills/tools/usage/SKILL.md) |
@@ -208,7 +224,9 @@ These three older workflows are retained for reference. Use [creative](skills/cr
 | Skill | What it does | |
 | --- | --- | --- |
 | `hooks` | Write distinct editorial ad hooks from an article's evidence, audience and central tension. | [Open skill](skills/writing/hooks/SKILL.md) |
+| `t3-build-in-public` | Draft build-in-public X posts for OsirisMedici/t3code fork work with trademark safety, primary proof, and build-log tracking. | [Open skill](skills/writing/t3-build-in-public/SKILL.md) |
 | `title` | Write five article title and dek options, check their clarity and recommend the strongest. | [Open skill](skills/writing/title/SKILL.md) |
+| `tweet` | Draft high-signal personal-brand X posts and threads directly in x.com/compose/post via T3 Browser without auto-posting. | [Open skill](skills/writing/tweet/SKILL.md) |
 | `unslop` | Edit writing to remove filler, formulaic phrasing and common AI writing patterns. | [Open skill](skills/writing/unslop/SKILL.md) |
 
 ### YouTube
