@@ -234,6 +234,19 @@
       }
     }
   },
+  "chief": {
+    "path": "skills/operations/chief",
+    "files": {
+      "SKILL.md": {
+        "sha256": "8b2c2f8b0a9f5fb9d18cbb994ab068c0a9a2008529f615b12e0ffa7f148f5c79",
+        "executable": false
+      },
+      "agents/openai.yaml": {
+        "sha256": "97005ab8a599849acd639415dc29dcdae4a76075eab75833bb5a777333d2e9bd",
+        "executable": false
+      }
+    }
+  },
   "clean-pinned-tasks": {
     "path": "skills/operations/clean-pinned-tasks",
     "files": {

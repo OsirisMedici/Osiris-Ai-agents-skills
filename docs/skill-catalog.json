@@ -14,6 +14,7 @@
   "capture": "Save the user's own insights and frameworks in their words, organized by topic.",
   "carousel": "Build a six-slide HTML carousel using the legacy Scale brand workflow.",
   "chat-rescue": "Read a stuck chat and explain the decision needed to move it forward.",
+  "chief": "Act as a talk-only Chief of Staff and Air Traffic Control command hub for T3 Code, monitoring open chats and spawning focused worker threads on approval.",
   "clean-pinned-tasks": "Review pinned Codex chats and unpin inactive items while preserving protected work.",
   "cli-hub-meta-skill": "Find agent-friendly command line tools for a requested professional workflow.",
   "client-ops": "Pull live WhatsApp, Raven CRM, and Feedback context into a 30-second brief and draft a copy-paste reply without sending.",

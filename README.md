@@ -57,7 +57,7 @@ What this does:
 ## Catalog
 
 <!-- skill-catalog:begin -->
-126 skills across 10 categories. Click **Open skill** to read its instructions and requirements.
+127 skills across 10 categories. Click **Open skill** to read its instructions and requirements.
 
 ### Creative and product design
 
@@ -167,6 +167,7 @@ These three older workflows are retained for reference. Use [creative](skills/cr
 | `artifact-template-marketing-review` | Create a source-backed client marketing review in the approved spreadsheet format. | [Open skill](skills/operations/artifact-template-marketing-review/SKILL.md) |
 | `browser-fastpath` | Save a verified browser workflow so an agent can repeat it with fewer steps. | [Open skill](skills/operations/browser-fastpath/SKILL.md) |
 | `chat-rescue` | Read a stuck chat and explain the decision needed to move it forward. | [Open skill](skills/operations/chat-rescue/SKILL.md) |
+| `chief` | Act as a talk-only Chief of Staff and Air Traffic Control command hub for T3 Code, monitoring open chats and spawning focused worker threads on approval. | [Open skill](skills/operations/chief/SKILL.md) |
 | `clean-pinned-tasks` | Review pinned Codex chats and unpin inactive items while preserving protected work. | [Open skill](skills/operations/clean-pinned-tasks/SKILL.md) |
 | `client-ops` | Pull live WhatsApp, Raven CRM, and Feedback context into a 30-second brief and draft a copy-paste reply without sending. | [Open skill](skills/operations/client-ops/SKILL.md) |
 | `client-update` | Record a client interaction across its existing wiki, working memory and active notes. | [Open skill](skills/operations/client-update/SKILL.md) |
