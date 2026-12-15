@@ -57,7 +57,7 @@ What this does:
 ## Catalog
 
 <!-- skill-catalog:begin -->
-127 skills across 10 categories. Click **Open skill** to read its instructions and requirements.
+128 skills across 10 categories. Click **Open skill** to read its instructions and requirements.
 
 ### Creative and product design
 
@@ -187,6 +187,7 @@ These three older workflows are retained for reference. Use [creative](skills/cr
 | `life-compass` | Plan future priorities and time blocks in the user's configured planning calendar. | [Open skill](skills/operations/life-compass/SKILL.md) |
 | `life-log` | Build a historical calendar record from computer activity and the user's recollections. | [Open skill](skills/operations/life-log/SKILL.md) |
 | `mac-rescue` | Diagnose Mac memory and disk pressure and carry out the user's approved cleanup plan. | [Open skill](skills/operations/mac-rescue/SKILL.md) |
+| `night-chief` | Act as a silent, phone-friendly nightly Chief of Staff for T3 Code with 60 to 120 word scannable cards for fast number-tap approvals. | [Open skill](skills/operations/night-chief/SKILL.md) |
 | `osiris-t3` | Guide work across a configured T3 setup, its machines, connections and fork maintenance. | [Open skill](skills/operations/osiris-t3/SKILL.md) |
 | `power-list` | Build a focused work session from real solo tasks, ordered by momentum and estimated effort. | [Open skill](skills/operations/power-list/SKILL.md) |
 | `proof-of-work-log` | Write a structured proof log describing the work, outcome and supporting screenshots. | [Open skill](skills/operations/proof-of-work-log/SKILL.md) |

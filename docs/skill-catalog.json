@@ -68,6 +68,7 @@
   "meta-ads-manager": "Inspect Meta campaigns and apply specifically approved entity renames with saved-state verification.",
   "modernize": "Update an older pull request against its current base and resolve resulting conflicts.",
   "new-chat": "Launch one independent chat with a focused handoff and leave its follow-up there.",
+  "night-chief": "Act as a silent, phone-friendly nightly Chief of Staff for T3 Code with 60 to 120 word scannable cards for fast number-tap approvals.",
   "nightly-ten": "Propose ten high-leverage product or workflow leaps from the current repo and chat, then build and verify approved ideas.",
   "obsidian-mind": "Add Obsidian structure, concept notes and navigation while preserving existing note content.",
   "osiris-brand": "Develop personal posts and threads using the author's supplied voice, context and feedback.",

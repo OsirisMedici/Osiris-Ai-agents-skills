@@ -1712,6 +1712,19 @@
       }
     }
   },
+  "night-chief": {
+    "path": "skills/operations/night-chief",
+    "files": {
+      "SKILL.md": {
+        "sha256": "f03783338ca05a21a759c08223aaa7d2dbbb430a4c9339d134114d89fc57af15",
+        "executable": false
+      },
+      "agents/openai.yaml": {
+        "sha256": "4e925f86caf25b64675a2dc5acaf3937001beaff1e0e10a4e9aa8c853ae08885",
+        "executable": false
+      }
+    }
+  },
   "nightly-ten": {
     "path": "skills/engineering/nightly-ten",
     "files": {
