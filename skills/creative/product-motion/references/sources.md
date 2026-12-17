@@ -27,6 +27,6 @@ Easing and transitions text, vocabulary, gallery and changelog were readable dur
 The numerical defaults and our use cases require judgment. The author's preferences for custom curves are aesthetic guidance. Older performance examples describe particular implementations and do not establish the rendering behavior of current Motion versions.
 
 The original, more detailed research record remains at:
-`/Users/osirismedici/Documents/ChatGPT/Karen/research/2026-10-19-animations-dev-principles.md`
+`~/Documents/ChatGPT/Karen/research/2026-10-19-animations-dev-principles.md`
 
 This skill contains the guidance it needs and does not depend on that local research file to run.

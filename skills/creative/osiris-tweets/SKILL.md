@@ -9,9 +9,9 @@ Help Osiris turn a real observation into writing that people can understand, rec
 
 ## Retrieve the voice before writing
 
-Read `/Users/osirismedici/Desktop/Karen/content/twitter/VOICE.md` and the relevant recent entry in `/Users/osirismedici/Desktop/Karen/content/twitter/DRAFTS.md`. User corrections take precedence. Read [creator notes](references/creator-notes.md) when choosing an angle or revising the approach; these are writing heuristics, not evidence that a post will grow an account.
+Read `~/Desktop/Karen/content/twitter/VOICE.md` and the relevant recent entry in `~/Desktop/Karen/content/twitter/DRAFTS.md`. User corrections take precedence. Read [creator notes](references/creator-notes.md) when choosing an angle or revising the approach; these are writing heuristics, not evidence that a post will grow an account.
 
-The current chat is a valid source. For older business or client stories, retrieve the owning local source deliberately; the private Scale registry starts at `/Users/osirismedici/Desktop/Karen/scale-context/README.md`. Internal records are not automatically public material. Do not turn private client conversations or commercial details into tweets merely because they are available.
+The current chat is a valid source. For older business or client stories, retrieve the owning local source deliberately; the private Scale registry starts at `~/Desktop/Karen/scale-context/README.md`. Internal records are not automatically public material. Do not turn private client conversations or commercial details into tweets merely because they are available.
 
 ## Find the idea
 

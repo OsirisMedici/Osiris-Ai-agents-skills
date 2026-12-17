@@ -19,7 +19,7 @@ Turn a rough task into a saved, readable Feedback task. Capture the work for lat
 
 ## Capture and save
 
-1. Read [the shared task template](references/task-template.md) on every invocation before drafting. This file owns the FTI structure and approved example. Read `/Users/osirismedici/.codex/instructions/feedback-task-codes.md` and its referenced register for board codes and ordering. The template follows the wider Karen task-writing rule at `/Users/osirismedici/Desktop/Karen/TASK_WRITING.md`.
+1. Read [the shared task template](references/task-template.md) on every invocation before drafting. This file owns the FTI structure and approved example. Read `~/.codex/instructions/feedback-task-codes.md` and its referenced register for board codes and ordering. The template follows the wider Karen task-writing rule at `~/Desktop/Karen/TASK_WRITING.md`.
 2. Inspect the live destination and all its tasks, following every continuation and including completed and undated tasks. Search the exact board for duplicates. Reuse a clear match when the user is adding context to it; clarify genuinely ambiguous matches before a write. If the saved board is inaccessible, explain the blocker instead of creating a replacement board.
 3. Extract the intended work, reason, next actions, and observable outcome. Keep uncertain decisions as actions to resolve during the task. Ask only when missing information changes the destination, scope, owner, or a real scheduling commitment. Resolve relative dates in Asia/Kolkata, state the absolute date, and clarify ambiguous dates.
 4. Fill the shared template with the task's content. Preserve its section order, sentence and bullet ranges, and observable outcome. Create a native rich-text document with real paragraphs and list items. Preserve supplied source links without requiring research just to capture the task.
@@ -35,7 +35,7 @@ Template improvements apply to future authoring. Rewrite existing Feedback tasks
 
 ## Access and API fallback
 
-Discover current Feedback MCP or app tools first. If unavailable, use T3's in-app Browser with the persistent `Default` profile. Read `/Users/osirismedici/.config/osiris-agent-rules/t3-browser-profiles.md` before opening it. Verify the signed-in identity. Respect tab ownership and keep session material out of output. If authentication is required, follow the workspace account-routing and private credential instructions.
+Discover current Feedback MCP or app tools first. If unavailable, use T3's in-app Browser with the persistent `Default` profile. Read `~/.config/osiris-agent-rules/t3-browser-profiles.md` before opening it. Verify the signed-in identity. Respect tab ownership and keep session material out of output. If authentication is required, follow the workspace account-routing and private credential instructions.
 
 The authenticated in-page API is a usable fallback when app tools are absent. These routes were verified on 26 October 2026; inspect current responses and schemas when behavior differs:
 

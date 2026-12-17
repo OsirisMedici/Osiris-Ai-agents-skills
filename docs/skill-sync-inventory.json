@@ -135,7 +135,7 @@
     "path": "skills/operations/browser-fastpath",
     "files": {
       "SKILL.md": {
-        "sha256": "ff258139ea8e3f636352ce104523895db652ffd915a471edca53311fbe204969",
+        "sha256": "4429e6353dac3a7c4502df222689b1a8654f7b654d8502d2c36f433f1b3dfbe3",
         "executable": false
       },
       "agents/openai.yaml": {
@@ -318,7 +318,7 @@
     "path": "skills/creative/content-engine-osiris",
     "files": {
       "SKILL.md": {
-        "sha256": "1b11881f19e4f6381d3127c6294ffdf27ad9ca5f75c9527e05d5d1dfeb6200d2",
+        "sha256": "86e93816d1710cdcbe2f120b9ba690569553327af0c1452f1473cc205280f819",
         "executable": false
       },
       "agents/openai.yaml": {
@@ -326,7 +326,7 @@
         "executable": false
       },
       "references/operating-manual.md": {
-        "sha256": "9436af07da293bfe2d4891fc3a58af3fc2b3f154a4aab7a3b0761ac1d9f065af",
+        "sha256": "0c3f787b5c321c61293e7ea208eefd9165fb48b0c1d75d59d342ab05e9101fb4",
         "executable": false
       }
     }
@@ -455,7 +455,7 @@
     "path": "skills/operations/feedback-to-issue",
     "files": {
       "SKILL.md": {
-        "sha256": "03d43ce24d4319d1a9895dc5da32cc3f3a57532d60dc995a6700b5008a44d883",
+        "sha256": "d0341c522b85192acd26bf858ba1e8ca31233aca77f9ffb20ace9ebcae31fd11",
         "executable": false
       },
       "agents/openai.yaml": {
@@ -528,7 +528,7 @@
     "path": "skills/operations/fti-feedback-task-intake",
     "files": {
       "SKILL.md": {
-        "sha256": "0953edbfec6be7b008d6a9c7e96b7361ec9cec705544b0a33543f7993bfffcf3",
+        "sha256": "575dc095a3b585a1d700d14aa32bb1d20ec6d580b35f63b66fe2461fe72a6aea",
         "executable": false
       },
       "agents/openai.yaml": {
@@ -1815,7 +1815,7 @@
     "path": "skills/creative/osiris-tweets",
     "files": {
       "SKILL.md": {
-        "sha256": "42b5adc79ce34e5ef997cb5f6dac8d6b227b55a4850338016fb3b5f6435385db",
+        "sha256": "27c0080b2e26f4cdbad49d4a1f2630924788a76aaa5b27cdfb83dfd8cb125fa6",
         "executable": false
       },
       "agents/openai.yaml": {
@@ -1917,7 +1917,7 @@
         "executable": false
       },
       "references/sources.md": {
-        "sha256": "357cac1b0cc27c35e924f899aecd53d6c424a8a9802c97ca5bedcbe91116b8bb",
+        "sha256": "8e4d699fc323ee50e6a75d84129dde489b91f45677c7a4abb98333a738d734de",
         "executable": false
       }
     }

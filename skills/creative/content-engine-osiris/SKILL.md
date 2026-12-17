@@ -8,9 +8,9 @@ description: Operate Osiris's local Content Engine for caption-first Instagram c
 ## Canonical App
 
 - Product name: **Content Engine Osiris**.
-- Canonical app file: `/Users/osirismedici/Desktop/ScaleOS/canvas-v3-private/marketing/canvas-v3-first-post/carousel-engine.html`.
-- Product manual: `/Users/osirismedici/Desktop/ScaleOS/canvas-v3-private/marketing/content-engine-osiris/PRODUCT.md`.
-- Client template guide: `/Users/osirismedici/Desktop/ScaleOS/canvas-v3-private/marketing/templates/content-engine-client-template.md`.
+- Canonical app file: `~/Desktop/ScaleOS/canvas-v3-private/marketing/canvas-v3-first-post/carousel-engine.html`.
+- Product manual: `~/Desktop/ScaleOS/canvas-v3-private/marketing/content-engine-osiris/PRODUCT.md`.
+- Client template guide: `~/Desktop/ScaleOS/canvas-v3-private/marketing/templates/content-engine-client-template.md`.
 
 ## Hard Rule
 

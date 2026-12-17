@@ -34,7 +34,7 @@ This skill does not save cookies, passwords, private tokens, screenshots of sens
 
 For memory-style learning notes, create one small Markdown file here:
 
-`/Users/osirismedici/.codex/memories/extensions/ad_hoc/notes/`
+`~/.codex/memories/extensions/ad_hoc/notes/`
 
 Filename format:
 
@@ -44,7 +44,7 @@ Use `apply_patch` to create the file.
 
 For domain-specific browser procedures, update the matching skill instead:
 
-- GoHighLevel/GHL lessons: `/Users/osirismedici/.codex/skills/go-highlevel-operator/SKILL.md`
+- GoHighLevel/GHL lessons: `~/.codex/skills/go-highlevel-operator/SKILL.md`
 - Browser closeout process changes: this skill.
 
 ## Note Template
