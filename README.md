@@ -57,7 +57,7 @@ What this does:
 ## Catalog
 
 <!-- skill-catalog:begin -->
-128 skills across 10 categories. Click **Open skill** to read its instructions and requirements.
+131 skills across 10 categories. Click **Open skill** to read its instructions and requirements.
 
 ### Creative and product design
 
@@ -89,6 +89,7 @@ What this does:
 | `tesseract-editor` | Build or modify browser controls for editing and saving Tesseract projects. | [Open skill](skills/creative/tesseract-editor/SKILL.md) |
 | `tesseract-motion` | Create editable Tesseract motion graphics and overlays for a focused visual beat. | [Open skill](skills/creative/tesseract-motion/SKILL.md) |
 | `tesseract-video` | Edit footage in Tesseract with dialogue-aware cuts, sound design, mixing and graphics. | [Open skill](skills/creative/tesseract-video/SKILL.md) |
+| `tl` | Build a visual-first startup launch page: study live reference sites, approve 1:1 mock-ups, then ship a verified private preview. | [Open skill](skills/creative/tl/SKILL.md) |
 | `visual` | Decode an image reference and filled intake into text and JSON image prompts in one saved session. | [Open skill](skills/creative/visual/SKILL.md) |
 | `weftcut` | Edit a video timeline, captions and exports through the WeftCut editor's tools. | [Open skill](skills/creative/weftcut/SKILL.md) |
 | `working-todo-builder` | Build a portable project planning page with editable tasks, decisions and progress. | [Open skill](skills/creative/working-todo-builder/SKILL.md) |
@@ -102,6 +103,7 @@ What this does:
 | `blast-radius` | Trace what a change could break beyond the diff and prove safety by running real code. | [Open skill](skills/engineering/blast-radius/SKILL.md) |
 | `boat-dev` | Develop, build, test, and preview a project inside an isolated Boat.dev sandbox with GitHub handoff. | [Open skill](skills/engineering/boat-dev/SKILL.md) |
 | `build` | Run an end-to-end feature workflow from scope check through Ocean build, deterministic verification, adversarial review, PR, and cleanup. | [Open skill](skills/engineering/build/SKILL.md) |
+| `catch-up` | Bring an old thread back into flow with a short status, or close out its work when it is no longer needed. | [Open skill](skills/engineering/catch-up/SKILL.md) |
 | `council` | Collect independent reviews from three model providers and reconcile their findings. | [Open skill](skills/engineering/council/SKILL.md) |
 | `file-pr` | Open a concise pull request describing the problem, change and verification. | [Open skill](skills/engineering/file-pr/SKILL.md) |
 | `fix-bug` | Run an end-to-end bugfix workflow from minimal reproduction and root-cause diagnosis through a permanent regression guardrail and PR. | [Open skill](skills/engineering/fix-bug/SKILL.md) |
@@ -167,7 +169,7 @@ These three older workflows are retained for reference. Use [creative](skills/cr
 | `artifact-template-marketing-review` | Create a source-backed client marketing review in the approved spreadsheet format. | [Open skill](skills/operations/artifact-template-marketing-review/SKILL.md) |
 | `browser-fastpath` | Save a verified browser workflow so an agent can repeat it with fewer steps. | [Open skill](skills/operations/browser-fastpath/SKILL.md) |
 | `chat-rescue` | Read a stuck chat and explain the decision needed to move it forward. | [Open skill](skills/operations/chat-rescue/SKILL.md) |
-| `chief` | Act as a talk-only Chief of Staff and Air Traffic Control command hub for T3 Code, monitoring open chats and spawning focused worker threads on approval. | [Open skill](skills/operations/chief/SKILL.md) |
+| `chief` | Run a pinned, talk-only T3 Code command hub that checks every open chat and routes work to the chats that already own it. | [Open skill](skills/operations/chief/SKILL.md) |
 | `clean-pinned-tasks` | Review pinned Codex chats and unpin inactive items while preserving protected work. | [Open skill](skills/operations/clean-pinned-tasks/SKILL.md) |
 | `client-ops` | Pull live WhatsApp, Raven CRM, and Feedback context into a 30-second brief and draft a copy-paste reply without sending. | [Open skill](skills/operations/client-ops/SKILL.md) |
 | `client-update` | Record a client interaction across its existing wiki, working memory and active notes. | [Open skill](skills/operations/client-update/SKILL.md) |
@@ -187,7 +189,7 @@ These three older workflows are retained for reference. Use [creative](skills/cr
 | `life-compass` | Plan future priorities and time blocks in the user's configured planning calendar. | [Open skill](skills/operations/life-compass/SKILL.md) |
 | `life-log` | Build a historical calendar record from computer activity and the user's recollections. | [Open skill](skills/operations/life-log/SKILL.md) |
 | `mac-rescue` | Diagnose Mac memory and disk pressure and carry out the user's approved cleanup plan. | [Open skill](skills/operations/mac-rescue/SKILL.md) |
-| `night-chief` | Act as a silent, phone-friendly nightly Chief of Staff for T3 Code with 60 to 120 word scannable cards for fast number-tap approvals. | [Open skill](skills/operations/night-chief/SKILL.md) |
+| `night-chief` | Give quiet, phone-friendly T3 Code approval cards at night, reusing Chief's checks and existing worker chats. | [Open skill](skills/operations/night-chief/SKILL.md) |
 | `osiris-t3` | Guide work across a configured T3 setup, its machines, connections and fork maintenance. | [Open skill](skills/operations/osiris-t3/SKILL.md) |
 | `power-list` | Build a focused work session from real solo tasks, ordered by momentum and estimated effort. | [Open skill](skills/operations/power-list/SKILL.md) |
 | `proof-of-work-log` | Write a structured proof log describing the work, outcome and supporting screenshots. | [Open skill](skills/operations/proof-of-work-log/SKILL.md) |
@@ -196,6 +198,7 @@ These three older workflows are retained for reference. Use [creative](skills/cr
 | `scalehq` | Audit and repair links between GitHub issues and the correct Feedback boards and tasks. | [Open skill](skills/operations/scalehq/SKILL.md) |
 | `send-confidence` | Score any client-facing or external deliverable from 0 to 100 with hard caps before sending. | [Open skill](skills/operations/send-confidence/SKILL.md) |
 | `sweep` | Run an end-of-day cleanup across MacBook RAM and storage, external archive drive, VPS, Ocean, GitHub, Linear, and Feedback with Before/After verification. | [Open skill](skills/operations/sweep/SKILL.md) |
+| `tasks-to-raven` | Turn a chat, catch-up or call into a deduplicated P0/P1/P2 task list for Raven Feedback and act only on the numbers approved. | [Open skill](skills/operations/tasks-to-raven/SKILL.md) |
 | `team-ea` | Run an internal team WhatsApp EA workflow via wacli to scan chats and voice notes, report open items, and execute authorized follow-ups. | [Open skill](skills/operations/team-ea/SKILL.md) |
 | `team-standup` | Read a selected Slack standup channel and summarize each person's latest update. | [Open skill](skills/operations/team-standup/SKILL.md) |
 | `therapy` | Offer a slower reflective conversation when the user explicitly wants emotional support. | [Open skill](skills/operations/therapy/SKILL.md) |
