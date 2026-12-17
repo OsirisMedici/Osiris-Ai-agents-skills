@@ -1,6 +1,6 @@
 interface:
   display_name: "Night Chief"
-  short_description: "Silent phone-friendly nightly Chief of Staff with 60 to 120 word cards for fast number-tap approvals"
-  default_prompt: "Use $night-chief as my quiet nightly Chief of Staff to check all open T3 chats and give me a short phone-card update with numbered moves I can approve by number."
+  short_description: "Pin this nightly hub and show phone-friendly approvals"
+  default_prompt: "Use $night-chief to pin this hub, check my open T3 chats, and give me a quiet phone brief with numbered decisions and review links."
 policy:
   allow_implicit_invocation: true

@@ -1,27 +1,99 @@
 {
   "fork": "OsirisMedici/t3code",
   "upstream": "pingdotgg/t3code",
-  "source_checkout": "~/projects/t3code-live-browser",
+  "source_checkout": "~/Desktop/t3code",
+  "release_branch": "osiris/live",
   "suggested_release_branch": "osiris/live",
   "default_channel": "nightly",
+  "last_upstream_release": {
+    "tag": "v0.1.16-nightly.20261212.6106",
+    "commit": "64fe9a63cd58b36bf61ef950796c1a2f7fcfcbff"
+  },
+  "last_fork_release": {
+    "tag": "v0.1.16-nightly.20261212.6106003",
+    "commit": "aa9dadb8dda367be2c544d896e0c64650d414460",
+    "url": "https://github.com/OsirisMedici/t3code/releases/tag/v0.1.16-nightly.20261212.6106003"
+  },
   "patches": [
     {
       "id": "configured-browser",
-      "commit": "7911191adf758686c9238be7b27aaa4321bfe642",
-      "source_branch": "fix/live-3770-browser-executable",
+      "commit": "1ce9e5fcae1ae32851432b2b418a5af27c3022ee",
+      "origin_commit": "7911191adf758686c9238be7b27aaa4321bfe642",
+      "source_branch": "osiris/live",
       "behavior": "Honor T3CODE_SERVER_BROWSER_EXECUTABLE without downloading a fallback for an invalid override; preserve browser profiles and sandbox behavior.",
-      "regression_files": ["apps/server/src/preview/PreviewBrowser.test.ts"]
+      "regression_files": [
+        "apps/server/src/preview/PreviewBrowser.test.ts"
+      ]
     },
     {
       "id": "browser-viewport-fit",
-      "commit": "616d5cb20fbd75ef72bcb91d4383a07d7b159420",
-      "source_branch": "fix/browser-agent-viewport-fit",
+      "commit": "8ae339ace7fd7d22161d56988261b8537af6ff97",
+      "origin_commit": "616d5cb20fbd75ef72bcb91d4383a07d7b159420",
+      "source_branch": "osiris/live",
       "pull_request": "https://github.com/OsirisMedici/t3code/pull/3",
-      "behavior": "Fit agent-controlled fill viewports to the selected viewer and preserve size across handoffs without stretching, input-control bypass, or multi-viewer resize fights.",
+      "behavior": "Fit agent-controlled fill viewports to the selected viewer (sizeViewer) and preserve size across handoffs without stretching, input-control bypass, or multi-viewer resize fights.",
       "regression_files": [
         "apps/server/src/preview/ServerBrowser.test.ts",
         "packages/client-runtime/src/preview/serverBrowserStream.test.ts"
       ]
+    },
+    {
+      "id": "screenshot-copy-image-single-row",
+      "commit": "aeedacb421f12ae302e3845f1022aa3118747931",
+      "source_branch": "feat/screenshot-copy-image-single-row",
+      "upstream_discussion": "https://github.com/pingdotgg/t3code/discussions/52698",
+      "behavior": "Restore Copy image on the Browser Screenshot saved toast in a single-row layout (Copy path icon, Reveal in Finder icon, Copy image button, Attach to chat).",
+      "regression_files": [
+        "apps/web/src/components/preview/PreviewView.browser.test.tsx"
+      ]
+    },
+    {
+      "id": "universal-prompt-suggestions-fallback",
+      "commit": "b1fc7de3aeb9964e71506810257f18f0892addcb",
+      "source_branch": "osiris/live",
+      "behavior": "Fall back to TextGeneration for prompt suggestions after completed root runs on non-native providers (such as Antigravity/ACP), unwrapping nested/fenced JSON suggestions, skipping delegated threads, and cancelling stale in-flight jobs when a new turn starts. Pass prompt_suggestion as the Codex thread source starting with CLI 0.150 and omit the flag on older clients.",
+      "regression_files": [
+        "packages/provider-core/src/server/textGenerationUtils.test.ts",
+        "apps/server/src/orchestration-v2/ProviderSessionManager.test.ts",
+        "apps/server/src/textGeneration/CodexTextGeneration.test.ts"
+      ],
+      "origin_commit": "5327dfacb7fcfe6705d97100aa926c52a1439314",
+      "related_commits": [
+        "5327dfacb7fcfe6705d97100aa926c52a1439314",
+        "f826b2093967d17e396770ff563901373f394619",
+        "b1fc7de3aeb9964e71506810257f18f0892addcb"
+      ]
+    },
+    {
+      "id": "usage-provider-drag-reorder",
+      "commit": "fb0dee58dec82dea1b40988d84641fc25d9b1428",
+      "source_branch": "osiris/live",
+      "behavior": "Allow direct click-and-drag reordering of providers inside the Usage provider dropdown without extra buttons, persist providerOrder in t3code:usage-page-preferences:v1, and apply the custom hierarchy to the Limits sections and Usage overview.",
+      "regression_files": [
+        "apps/web/src/components/usage/usageProviders.test.ts",
+        "apps/web/src/components/usage/UsageProviderOrder.browser.test.tsx"
+      ]
+    },
+    {
+      "id": "skills-copilot",
+      "commit": "aa9dadb8dda367be2c544d896e0c64650d414460",
+      "origin_commit": "014cca0d3dd1e96887d5ad0a7f8638f0df254c78",
+      "behavior": "Show eligible provider skills in the composer with contextual suggestions, a searchable library, pins, workflows, optional routine learning and draft review. Uses @container/composer-surface container queries, hover tooltips, right-edge scroll fade, and theme-safe Review pill contrast so narrow split panes never overflow. Selecting a skill never sends a message.",
+      "regression_files": [
+        "apps/web/src/components/chat/skillCopilot.test.ts",
+        "apps/web/src/components/ChatView.browser.test.tsx"
+      ],
+      "source_branch": "osiris/live"
     }
-  ]
+  ],
+  "superseded_patches": [
+    {
+      "id": "whatsapp-browser-identity",
+      "commit": "b0a014a9e3ea1be237d30b6004d306353ad19e12",
+      "upstream_pr": "https://github.com/pingdotgg/t3code/pull/26771",
+      "retired_on": "2026-12-10",
+      "reason": "Superseded upstream by chromeUserAgent and lowEntropyClientHints in apps/desktop/src/preview/BrowserSession.ts."
+    }
+  ],
+  "last_integration_commit": "e407a3bc9088de4cef1e78a03a7e1fdadbf4b692"
 }

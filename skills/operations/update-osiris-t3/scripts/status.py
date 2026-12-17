@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import plistlib
 import platform
 import re
 import subprocess
@@ -53,61 +54,44 @@ def source_status(repo, registry):
     }
 
 
-def descendants(pid):
-    pending = [pid]
-    seen = set()
-    while pending:
-        current = pending.pop()
-        if current in seen:
-            continue
-        seen.add(current)
-        yield current
-        try:
-            children = Path(f"/proc/{current}/task/{current}/children").read_text().split()
-            pending.extend(int(child) for child in children)
-        except (OSError, ValueError):
-            continue
+def desktop_status():
+    if platform.system() != "Darwin":
+        return {"verified": False, "next": "Run on the MacBook to inspect /Applications/T3 Code (Nightly).app."}
+    app = Path("/Applications/T3 Code (Nightly).app")
+    if not app.is_dir():
+        return {"verified": False, "app": str(app), "installed": False}
+    info_plist = app / "Contents/Info.plist"
+    update_yml = app / "Contents/Resources/app-update.yml"
+    report = {"verified": True, "app": str(app), "installed": True}
+    if info_plist.exists():
+        with info_plist.open("rb") as fh:
+            plist = plistlib.load(fh)
+        report["version"] = plist.get("CFBundleShortVersionString")
+        report["bundle_id"] = plist.get("CFBundleIdentifier")
+    if update_yml.exists():
+        feed = {}
+        for line in update_yml.read_text().splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                feed[k.strip()] = v.strip()
+        report["update_feed"] = {
+            "owner": feed.get("owner"),
+            "repo": feed.get("repo"),
+            "channel": feed.get("channel"),
+            "releaseType": feed.get("releaseType"),
+        }
+    return report
 
 
 def server_status(t3_home):
-    service = "t3code.service"
-    report = {"service": service, "home": str(t3_home), "running_version": None}
-    state_file = t3_home / "runtime/service-state.json"
-    if state_file.exists():
-        state = json.loads(state_file.read_text())
-        report["state_version"] = state.get("activeVersion")
-    try:
-        values = command([
-            "systemctl", "--user", "show", service, "-p", "ActiveState", "-p", "MainPID"
-        ])
-    except (OSError, RuntimeError):
-        report["discovery"] = "User systemd unavailable; discover the actual server on its host."
-        return report
-    properties = dict(line.split("=", 1) for line in values.splitlines() if "=" in line)
-    report["active"] = properties.get("ActiveState")
-    report["main_pid"] = int(properties.get("MainPID", "0"))
-    if not report["main_pid"]:
-        return report
-    versions = (t3_home / "runtime/versions").resolve()
-    for pid in descendants(report["main_pid"]):
-        try:
-            process = Path(f"/proc/{pid}")
-            argv = (process / "cmdline").read_bytes().split(b"\0")
-            if len(argv) < 2 or argv[1] != b"serve":
-                continue
-            executable = (process / "exe").resolve(strict=True)
-            relative = executable.relative_to(versions)
-            report.update({"running_pid": pid, "running_version": relative.parts[0]})
-            # Only this non-secret setting is extracted; never dump process environments.
-            prefix = b"T3CODE_SERVER_BROWSER_EXECUTABLE="
-            for item in (process / "environ").read_bytes().split(b"\0"):
-                if item.startswith(prefix):
-                    report["browser_executable_override"] = item[len(prefix):].decode(errors="replace")
-                    break
-            return report
-        except (OSError, ValueError):
-            continue
-    report["discovery"] = "No managed serve child found; do not infer the running version from the launcher."
+    report = {"home": str(t3_home), "running_pid": None, "server_version": None}
+    runtime_file = t3_home / "userdata/server-runtime.json"
+    if runtime_file.exists():
+        runtime = json.loads(runtime_file.read_text())
+        report["running_pid"] = runtime.get("pid")
+        report["server_version"] = runtime.get("serverVersion")
+        report["origin"] = runtime.get("origin")
+        report["started_at"] = runtime.get("startedAt")
     return report
 
 
@@ -120,7 +104,7 @@ def choose_release(releases, channel):
         and release.get("published_at")
     ]
     if not candidates:
-        raise RuntimeError(f"No published {channel} release in the first 100 upstream releases; resolve it explicitly.")
+        return None
     release = max(candidates, key=lambda value: value["published_at"])
     return {"tag": release["tag_name"], "published_at": release["published_at"], "url": release["html_url"]}
 
@@ -138,14 +122,28 @@ def main():
         "mode": "read-only inventory; no build or installation performed",
         "host": {"system": platform.system(), "architecture": platform.machine()},
         "fork": registry["fork"],
+        "release_branch": registry.get("release_branch", registry.get("suggested_release_branch")),
         "source": source_status(repo, registry),
         "server": server_status(args.home_dir.expanduser().resolve()),
-        "desktop": {"verified": False, "next": "Discover the Mac architecture, installed app, and available build/install access."},
+        "desktop": desktop_status(),
     }
     if args.check_upstream:
         channel = args.channel or registry["default_channel"]
-        releases = json.loads(command(["gh", "api", f"repos/{registry['upstream']}/releases?per_page=100"]))
-        report["upstream_release"] = {"channel": channel, **choose_release(releases, channel)}
+        upstream_releases = json.loads(command(["gh", "api", f"repos/{registry['upstream']}/releases?per_page=100"]))
+        chosen_upstream = choose_release(upstream_releases, channel)
+        if not chosen_upstream:
+            raise RuntimeError(f"No published {channel} release in the first 100 upstream releases; resolve it explicitly.")
+        report["upstream_release"] = {"channel": channel, **chosen_upstream}
+        fork_releases = json.loads(command(["gh", "api", f"repos/{registry['fork']}/releases?per_page=30"]))
+        chosen_fork = choose_release(fork_releases, channel)
+        report["fork_release"] = {"channel": channel, **chosen_fork} if chosen_fork else None
+        branch = report["release_branch"]
+        if branch:
+            try:
+                ref = json.loads(command(["gh", "api", f"repos/{registry['fork']}/git/ref/heads/{branch}"]))
+                report["fork_release_branch_sha"] = ref.get("object", {}).get("sha")
+            except RuntimeError:
+                report["fork_release_branch_sha"] = None
     print(json.dumps(report, indent=2))
 
 

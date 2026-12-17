@@ -1,6 +1,6 @@
 interface:
   display_name: "Chief"
-  short_description: "Talk-only Chief of Staff command hub that monitors open T3 chats and spawns focused worker threads"
-  default_prompt: "Use $chief as my talk-only Chief of Staff and Air Traffic Control to check my open T3 chats, critique my idea, explain simply, and propose small verifiable next actions."
+  short_description: "Pin this hub and coordinate work in existing T3 chats"
+  default_prompt: "Use $chief to pin this hub, check my open T3 chats, and bring me decisions with direct review links. Keep follow-ups in their original chats."
 policy:
   allow_implicit_invocation: true

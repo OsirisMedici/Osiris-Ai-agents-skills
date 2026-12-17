@@ -1,39 +1,22 @@
-import { execFileSync, spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { homedir } from "node:os";
 
-const [target = "mac", action = "status"] = Bun.argv.slice(2);
-if (!["mac", "vps"].includes(target) || !["status", "configure"].includes(action)) {
-  throw new Error("Usage: bun scripts/provider.ts <mac|vps> <status|configure>");
+const args = Bun.argv.slice(2);
+const [first = "status", second] = args;
+const action = first === "mac" ? (second ?? "status") : first;
+if (!["status", "configure"].includes(action)) {
+  throw new Error("Usage: bun scripts/provider.ts [mac] <status|configure>");
 }
-if (process.platform === "linux" && target === "mac") throw new Error("Check the Mac from the Mac host.");
-const remote = target === "vps" && process.platform !== "linux";
-const sshHost = Bun.env.T3_SSH_HOST ?? "";
-const claudeBinary = Bun.env.T3_CLAUDE_BIN ?? "";
-if (remote && !/^[a-zA-Z0-9_][a-zA-Z0-9_.@-]*$/.test(sshHost)) {
-  throw new Error("Set T3_SSH_HOST to the configured SSH host for the VPS.");
-}
-if (action === "configure" && !claudeBinary.startsWith("/")) {
-  throw new Error("Set T3_CLAUDE_BIN to the absolute Claude CLI path on the target host.");
-}
-const quote = (s: string) => `'${s.replaceAll("'", "'\"'\"'")}'`;
-const lookup = 'import json,pathlib; p=pathlib.Path.home()/".t3/runtime"; print(p/"versions"/json.loads((p/"service-state.json").read_text())["activeVersion"]/"t3")';
-const cli = remote
-  ? execFileSync("ssh", ["-o", "BatchMode=yes", "-o", "ConnectTimeout=15", sshHost, "python3 -c " + quote(lookup)], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim()
-  : process.platform === "linux"
-    ? `${homedir()}/.t3/runtime/versions/${JSON.parse(readFileSync(`${homedir()}/.t3/runtime/service-state.json`, "utf8")).activeVersion}/t3`
-    : `${homedir()}/.t3/bin/t3`;
-function run(args: string[]) {
+
+const cli = `${homedir()}/.t3/bin/t3`;
+function run(cliArgs: string[]) {
   try {
-    return remote
-      ? execFileSync("ssh", ["-o", "BatchMode=yes", "-o", "ConnectTimeout=15", sshHost, [cli, ...args].map(quote).join(" ")], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
-      : execFileSync(cli, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+    return execFileSync(cli, cliArgs, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
   } catch {
-    throw new Error("T3 CLI request failed; check the host, active runtime and access.");
+    throw new Error("T3 CLI request failed; check the local T3 runtime and access.");
   }
 }
 
-let tunnel: ReturnType<typeof spawn> | undefined;
 let issued: { sessionId: string; token: string } | undefined;
 let socket: WebSocket | undefined;
 let sequence = 0;
@@ -51,7 +34,7 @@ function rpc(tag: string, payload: unknown): Promise<any> {
 function summary(config: any) {
   const list = Array.isArray(config.providers) ? config.providers : Object.values(config.providers ?? {});
   return {
-    target,
+    target: "mac",
     providers: list.filter((p: any) => JSON.stringify([p.id, p.instanceId, p.driverKind, p.driver]).includes("claude")).map((p: any) => ({
       id: p.id ?? p.instanceId, driver: p.driverKind ?? p.driver,
       displayName: p.displayName, enabled: p.enabled, installed: p.installed,
@@ -65,19 +48,8 @@ function summary(config: any) {
 
 try {
   const scopes = ["orchestration:read", "providers:manage", ...(action === "configure" ? ["settings:write"] : [])];
-  issued = JSON.parse(run(["auth", "session", "issue", "--json", "--ttl", "5m", "--label", "T3 Claude setup", ...scopes.flatMap(s => ["--scope", s])]));
-  if (remote) {
-    tunnel = spawn("ssh", ["-N", "-v", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ExitOnForwardFailure=yes", "-L", "127.0.0.1:43773:127.0.0.1:3773", sshHost], { stdio: ["ignore", "ignore", "pipe"] });
-    await new Promise<void>((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error("SSH forwarding timed out")), 20000);
-      tunnel!.stderr!.on("data", data => {
-        if (String(data).includes("Local forwarding listening on")) { clearTimeout(timer); resolve(); }
-      });
-      tunnel!.on("error", () => { clearTimeout(timer); reject(new Error("SSH forwarding failed")); });
-      tunnel!.on("exit", code => { clearTimeout(timer); reject(new Error(`SSH forwarding exited ${code}`)); });
-    });
-  }
-  socket = new WebSocket(`ws://127.0.0.1:${remote ? 43773 : 3773}/ws?orchestrationProtocol=2`, { headers: { Authorization: `Bearer ${issued!.token}` } });
+  issued = JSON.parse(run(["auth", "session", "issue", "--json", "--ttl", "5m", "--label", "Osiris Claude setup", ...scopes.flatMap(s => ["--scope", s])]));
+  socket = new WebSocket("ws://127.0.0.1:3773/ws?orchestrationProtocol=2", { headers: { Authorization: `Bearer ${issued!.token}` } });
   socket.addEventListener("message", event => {
     const raw = JSON.parse(String(event.data));
     for (const m of Array.isArray(raw) ? raw : [raw]) {
@@ -101,8 +73,8 @@ try {
       providerInstanceMutation: {
         operation: "upsert", instanceId: "claudeAgent",
         instance: {
-          ...existing, driver: "claudeAgent", displayName: existing.displayName ?? "Claude Code", enabled: true,
-          config: { ...(existing.config ?? {}), binaryPath: claudeBinary },
+          ...existing, driver: "claudeAgent", displayName: "Claude Pro (Scale)", enabled: true,
+          config: { ...(existing.config ?? {}), binaryPath: "/opt/homebrew/bin/claude" },
         },
       },
     });
@@ -124,5 +96,4 @@ try {
     try { run(["auth", "session", "revoke", issued.sessionId]); }
     catch { console.error("Temporary T3 setup session could not be revoked; it expires within five minutes."); }
   }
-  tunnel?.kill();
 }
