@@ -1,0 +1,4 @@
+interface:
+  display_name: "Resume Chats"
+  short_description: "Find and safely resume all T3 chats paused or failed by an internet drop or provider hiccup"
+  default_prompt: "Use $resume-chats to scan all active T3 chats, automatically resume every chat paused or failed by an outage, verify they restarted, and report any chats left paused."

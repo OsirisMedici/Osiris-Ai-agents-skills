@@ -1,0 +1,4 @@
+interface:
+  display_name: "T3 Contribute"
+  short_description: "Check pingdotgg/t3code rules and package compliant issues, PR tests, ideas, or bug-fix PRs"
+  default_prompt: "Use $t3-contribute to check T3 Code's contributing rules and prepare my finding or work to share cleanly with pingdotgg/t3code."

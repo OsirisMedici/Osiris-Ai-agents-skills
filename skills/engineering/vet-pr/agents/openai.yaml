@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vet PR"
+  short_description: "Cross-model sanity check: real win, merge risks, complexity tax, and Merge/Simplify/Drop verdict"
+  default_prompt: "Use $vet-pr to vet these changes with another model family."

@@ -1,13 +1,22 @@
 # Installation facts and release traps
 
-These are verified starting facts from 2026-12-12, subject to change. Rediscover live versions and capabilities on each invocation with `scripts/status.py --check-upstream`.
+These are verified starting facts from 2026-12-19, subject to change. Rediscover live versions and capabilities on each invocation with `scripts/status.py --check-upstream`.
 
-- **Fork and release branch:** `OsirisMedici/t3code` (upstream: `pingdotgg/t3code`). The canonical release branch is `osiris/live`, based on `v0.1.16-nightly.20261212.6106` at `64fe9a63cd58b36bf61ef950796c1a2f7fcfcbff`, with fork head `aa9dadb8dda367be2c544d896e0c64650d414460`.
-- **Original local checkout to preserve:** `~/Desktop/t3code`. Never switch its branch, rewrite it, or run candidate builds inside it. Assemble candidate branches in an isolated temp clone or Boat.dev sandbox.
-- **Mac desktop (`arm64`):** `/Applications/T3 Code (Nightly).app` (`com.t3tools.t3code`). Installed version is `0.1.16-nightly.20261212.6106003`, with `Contents/Resources/app-update.yml` pointed to `OsirisMedici/t3code` (`provider: github`, `releaseType: prerelease`, `channel: nightly`) so upstream `pingdotgg/t3code` nightlies do not overwrite Osiris's carried features.
+- **Fork and release branch:** `OsirisMedici/t3code` (upstream: `pingdotgg/t3code`). The canonical release branch is `osiris/live`, based on `v0.1.17-nightly.20261219.6451` at `7d83e0cad934e53da313b1e4e410695d9706669d`. Latest published GitHub prerelease is `v0.1.17-nightly.20261219.6451001` (`fcac382839a66ae3694683817a10d761c2089eb4`), carrying all active fork patches (including restored PR #8 voice dictation & Read Aloud visibility; composer planner `a08c651acf` intentionally parked).
+- **Local development checkout:** `~/Desktop/projects/t3code-dev` (earlier `~/Desktop/t3code` checkout is absent). Never rewrite or run destructive resets inside it; assemble candidate releases in an isolated temp clone or Boat.dev sandbox.
+- **Mac desktop (`arm64`):** `/Applications/T3 Code (Nightly).app` (`com.t3tools.t3code`). Installed and running `0.1.17-nightly.20261219.6451001` (`osiris/live` at `fcac382839a66ae3694683817a10d761c2089eb4`, server verified at `0.1.17-nightly.20261219.6451001`; rollback backup of `0.1.16-nightly.20261212.6106014` preserved at `~/.local/state/t3-desktop-updates/20261219-release-6451001/backup/T3 Code (Nightly).app`). `Contents/Resources/app-update.yml` points to `OsirisMedici/t3code` (`provider: github`, `releaseType: prerelease`, `channel: nightly`) so upstream `pingdotgg/t3code` nightlies do not overwrite Osiris's carried features.
 - **Published GitHub Releases:** `OsirisMedici/t3code` publishes prereleases tagged `v<version>` (starting with `v0.1.16-nightly.20261210.6017005`) carrying `T3-Code-<version>-arm64.zip`, `nightly-mac.yml`, `SHA256SUMS`, and `manifest.json`.
-- **Ocean (Boat.dev) build environment:** Heavy builds and test suites run on Ocean (`boat` CLI, disposable sandbox with pinned workspace dependencies), keeping CPU/RAM/disk load off the MacBook. Final macOS ad-hoc outer codesigning (`codesign --force --sign -`) and `ditto` archiving run locally on the MacBook.
+- **Ocean (Boat.dev) build environment:** Heavy builds and test suites run on Ocean (`boat` CLI, disposable `large` sandbox with `vite-plus`, exact `engines.node` via `nvm`, and Playwright Chromium), keeping CPU/RAM/disk load off the MacBook. Transfer only a small delta git bundle (~4–6 MB) onto a shallow upstream clone, build with `vp run build:desktop:bundle`, export bundles + `osiris/live` bundle, and stop the sandbox immediately.
+- **Fast Mac arm64 repackaging:** Reuse the verified official upstream `T3-Code-<upstream>-arm64.zip` for Apple-signed Electron frameworks and native arm64 bindings, repack `Resources/app.asar` with `scripts/repack_asar.py`, verify feature markers with `scripts/verify_asar_markers.py`, outer ad-hoc sign (`codesign --force --sign -`), smoke-test `bin.mjs --version` via `ELECTRON_RUN_AS_NODE=1`, and archive with `ditto`.
 - **State and backups:** Release artifacts, manifests, backups, and detached switchover logs live under `~/.local/state/t3-desktop-updates/<release-id>/`. Browser profiles, cookies, keychains, and `~/.t3/userdata` stay untouched across updates.
+
+## December 19 v0.1.17 rebase and fast pipeline
+
+Published and activated [Nightly 6451001](https://github.com/OsirisMedici/t3code/releases/tag/v0.1.17-nightly.20261219.6451001) on upstream `v0.1.17-nightly.20261219.6451` (`7d83e0cad934`), carrying all 14 active features (including restored PR #8 voice dictation stall fix & always-visible Read Aloud footer; composer workflow planner `a08c651acf` intentionally parked). Key reusable traps captured for future rebases:
+- Preserve the 4 public T3 Connect constants from the upstream `app.asar` (`T3CODE_RELAY_URL`, `T3CODE_CLERK_PUBLISHABLE_KEY`, `T3CODE_CLERK_JWT_TEMPLATE`, `T3CODE_CLERK_CLI_OAUTH_CLIENT_ID`) when building in Ocean so T3 Connect matches official Nightly.
+- Use `vp run --filter @t3tools/web i18n:generate` and `vp run --filter @t3tools/mobile i18n:generate` after cherry-picks instead of resolving stale translation JSON merge conflicts.
+- Run Ocean tests with Node matching root `package.json` (`26.14.0`, needed for `Uint8Array.fromBase64`) and Playwright Chromium installed; keep `scripts/t3-skills.ts` registered in `knip.jsonc`.
+- Rollback backup of `6106014` and switchover logs live in `~/.local/state/t3-desktop-updates/20261219-release-6451001/`.
 
 ## December 12 Skills Copilot
 

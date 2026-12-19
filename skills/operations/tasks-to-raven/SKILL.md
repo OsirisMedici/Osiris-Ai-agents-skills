@@ -13,6 +13,7 @@ Turn a noisy chat, WhatsApp catch-up, call recording, or meeting review into one
 2. **Respect the tracker boundary.** Client delivery, marketing, sales ops, and agency tasks go to the client's **Raven Feedback** board (resolve the board ID via ScaleHQ `registry/board-routing.json`). Software/product/dev builds go to **Linear** — flag any dev item clearly instead of silently dumping it into Feedback.
 3. **Deduplicate against live cards first.** Read the target Raven board's open tasks before proposing anything so you never create duplicate cards.
 4. **Keep it plain and fast to scan.** Write one crisp plain-English line per task so Osiris can approve in under 60 seconds.
+5. **Every Raven task gets a smart due date (no undated cards).** Never create any task in Raven Feedback — in any sub-account — without a due date. Propose a smart, realistic due date on every item in the pick-list based on client commitments, urgency, and Osiris's execution speed (P0 = today, P1 = 1–3 days or stated deadline, P2 = 4–10 days), and always save the due date in Raven during execution.
 
 ## Step 1 — Sweep Every Source in Scope
 
@@ -40,7 +41,7 @@ Target board: [Board Name](https://raven.scaleadvertisement.com/...)
 
 ### P0 — Today (Urgent / Money / Security / Live Blockers)
 
-- **1.** <Short imperative action> — <1-clause why/detail>
+- **1.** <Short imperative action> *(Due: <smart date>)* — <1-clause why/detail>
 - **2.** ...
 
 ### P1 — This Week (Committed / High Leverage)
@@ -68,5 +69,5 @@ Once Osiris replies with his picks:
 1. **Skip everything not approved.** Never sneak in rejected or unmentioned numbers.
 2. **Route browser work to Codex.** For Raven Feedback UI, Meta Ads, GHL, or Eden mutations, delegate to **Codex** (`delegate_task` in background, or `t3_thread_launch` when Osiris asks for a separate chat). Use the persistent `Default` T3 browser profile autonomously (`open: false`) in **Light mode**.
 3. **Append-only on existing cards.** Never overwrite or delete prior text, links, or attachments when updating `U1/U2/...` cards — append a clearly dated update section.
-4. **Minimal scheduling.** Do not force calendar dates or time blocks unless Osiris asked (disclose if Feedback keeps Auto mode).
-5. **Verify before reporting done.** Reload and read back every created and updated card, confirm statuses (including any marked **Done**), capture a **Light-mode proof screenshot** of the updated board, and return direct clickable URLs for every created/updated card plus the proof image.
+4. **Mandatory smart due dates (no undated cards).** Always set a realistic due date on every Raven Feedback task you create — across every sub-account — and fill missing due dates on cards you update when appropriate. Never leave a newly created task under "No due date". Base dates on client deadlines, stated commitments (e.g. 24–48 hr promises), and Osiris's pace (P0 = today, P1 = 1–3 days, P2 = 4–10 days). Leave calendar time-blocking off unless Osiris asks.
+5. **Verify before reporting done.** Reload and read back every created and updated card, confirm statuses (including any marked **Done**) and saved due dates (verify zero new cards remain under "No due date"), capture a **Light-mode proof screenshot** of the updated board, and return direct clickable URLs for every created/updated card plus the proof image.

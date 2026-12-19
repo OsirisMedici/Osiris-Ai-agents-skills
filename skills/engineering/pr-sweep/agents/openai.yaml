@@ -1,0 +1,4 @@
+interface:
+  display_name: "PR Sweep"
+  short_description: "Rank PRs by win and risk across a 3-model panel and merge unanimous low-risk ones"
+  default_prompt: "Use $pr-sweep to rank and sweep these PRs."

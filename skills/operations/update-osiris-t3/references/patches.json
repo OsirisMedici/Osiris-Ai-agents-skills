@@ -1,23 +1,29 @@
 {
   "fork": "OsirisMedici/t3code",
   "upstream": "pingdotgg/t3code",
-  "source_checkout": "~/Desktop/t3code",
+  "source_checkout": "~/Desktop/projects/t3code-dev",
   "release_branch": "osiris/live",
   "suggested_release_branch": "osiris/live",
   "default_channel": "nightly",
   "last_upstream_release": {
-    "tag": "v0.1.16-nightly.20261212.6106",
-    "commit": "64fe9a63cd58b36bf61ef950796c1a2f7fcfcbff"
+    "tag": "v0.1.17-nightly.20261219.6451",
+    "commit": "7d83e0cad934e53da313b1e4e410695d9706669d"
   },
   "last_fork_release": {
-    "tag": "v0.1.16-nightly.20261212.6106003",
-    "commit": "aa9dadb8dda367be2c544d896e0c64650d414460",
-    "url": "https://github.com/OsirisMedici/t3code/releases/tag/v0.1.16-nightly.20261212.6106003"
+    "tag": "v0.1.17-nightly.20261219.6451001",
+    "commit": "fcac382839a66ae3694683817a10d761c2089eb4",
+    "url": "https://github.com/OsirisMedici/t3code/releases/tag/v0.1.17-nightly.20261219.6451001"
+  },
+  "installed_local_baseline": {
+    "version": "0.1.17-nightly.20261219.6451001",
+    "branch": "osiris/live",
+    "commit": "fcac382839a66ae3694683817a10d761c2089eb4",
+    "observed_at": "2026-12-19"
   },
   "patches": [
     {
       "id": "configured-browser",
-      "commit": "1ce9e5fcae1ae32851432b2b418a5af27c3022ee",
+      "commit": "47ed8c6f3e4b40ac17bf40b8aecb2f6e129626e8",
       "origin_commit": "7911191adf758686c9238be7b27aaa4321bfe642",
       "source_branch": "osiris/live",
       "behavior": "Honor T3CODE_SERVER_BROWSER_EXECUTABLE without downloading a fallback for an invalid override; preserve browser profiles and sandbox behavior.",
@@ -27,7 +33,7 @@
     },
     {
       "id": "browser-viewport-fit",
-      "commit": "8ae339ace7fd7d22161d56988261b8537af6ff97",
+      "commit": "1d89b531d9eeba7b4bf1b8f26220a65c0c5dea45",
       "origin_commit": "616d5cb20fbd75ef72bcb91d4383a07d7b159420",
       "source_branch": "osiris/live",
       "pull_request": "https://github.com/OsirisMedici/t3code/pull/3",
@@ -39,8 +45,9 @@
     },
     {
       "id": "screenshot-copy-image-single-row",
-      "commit": "aeedacb421f12ae302e3845f1022aa3118747931",
-      "source_branch": "feat/screenshot-copy-image-single-row",
+      "commit": "a178a88239899fcbb0b6494a0e18aca93d15f5b7",
+      "origin_commit": "aeedacb421f12ae302e3845f1022aa3118747931",
+      "source_branch": "osiris/live",
       "upstream_discussion": "https://github.com/pingdotgg/t3code/discussions/52698",
       "behavior": "Restore Copy image on the Browser Screenshot saved toast in a single-row layout (Copy path icon, Reveal in Finder icon, Copy image button, Attach to chat).",
       "regression_files": [
@@ -49,7 +56,7 @@
     },
     {
       "id": "universal-prompt-suggestions-fallback",
-      "commit": "b1fc7de3aeb9964e71506810257f18f0892addcb",
+      "commit": "c09fcd8e3f99e370689dcfedb442a4c3e545ba3e",
       "source_branch": "osiris/live",
       "behavior": "Fall back to TextGeneration for prompt suggestions after completed root runs on non-native providers (such as Antigravity/ACP), unwrapping nested/fenced JSON suggestions, skipping delegated threads, and cancelling stale in-flight jobs when a new turn starts. Pass prompt_suggestion as the Codex thread source starting with CLI 0.150 and omit the flag on older clients.",
       "regression_files": [
@@ -59,14 +66,15 @@
       ],
       "origin_commit": "5327dfacb7fcfe6705d97100aa926c52a1439314",
       "related_commits": [
-        "5327dfacb7fcfe6705d97100aa926c52a1439314",
-        "f826b2093967d17e396770ff563901373f394619",
-        "b1fc7de3aeb9964e71506810257f18f0892addcb"
+        "6d8abf3be6e41e58045ae1641688da66945fe583",
+        "4aa77905c4b25aeb17dbaecd60bfad32b72e3269",
+        "c09fcd8e3f99e370689dcfedb442a4c3e545ba3e"
       ]
     },
     {
       "id": "usage-provider-drag-reorder",
-      "commit": "fb0dee58dec82dea1b40988d84641fc25d9b1428",
+      "commit": "0a355aa16a175ba9bf1d0c21a80d5b2bb24c13fa",
+      "origin_commit": "fb0dee58dec82dea1b40988d84641fc25d9b1428",
       "source_branch": "osiris/live",
       "behavior": "Allow direct click-and-drag reordering of providers inside the Usage provider dropdown without extra buttons, persist providerOrder in t3code:usage-page-preferences:v1, and apply the custom hierarchy to the Limits sections and Usage overview.",
       "regression_files": [
@@ -76,14 +84,144 @@
     },
     {
       "id": "skills-copilot",
-      "commit": "aa9dadb8dda367be2c544d896e0c64650d414460",
+      "commit": "5969c01cfc202d396ebb838cbb43c390882cd9dc",
       "origin_commit": "014cca0d3dd1e96887d5ad0a7f8638f0df254c78",
+      "related_commits": [
+        "578900204811f6e7ae1fbbba02f7f4f6a4af7cdf",
+        "5969c01cfc202d396ebb838cbb43c390882cd9dc"
+      ],
       "behavior": "Show eligible provider skills in the composer with contextual suggestions, a searchable library, pins, workflows, optional routine learning and draft review. Uses @container/composer-surface container queries, hover tooltips, right-edge scroll fade, and theme-safe Review pill contrast so narrow split panes never overflow. Selecting a skill never sends a message.",
       "regression_files": [
         "apps/web/src/components/chat/skillCopilot.test.ts",
         "apps/web/src/components/ChatView.browser.test.tsx"
       ],
       "source_branch": "osiris/live"
+    },
+    {
+      "id": "browser-speed-batch-webmcp",
+      "commit": "da89726ebc0225b8bedf4f839dfe8fc3862b9c6d",
+      "origin_commit": "20a1df8f7507295f2ffb8e4aff581c7c311031ae",
+      "related_commits": [
+        "9af6a9e22e5899eba3a8a66956e13916605ed0a5",
+        "da89726ebc0225b8bedf4f839dfe8fc3862b9c6d"
+      ],
+      "source_branch": "osiris/live",
+      "behavior": "Accelerate browser automation with diff-only DOM snapshots, batched preview_batch actions, WebMCP tool discovery and execution (ServerBrowserWebMcp), and revealing background agent preview tabs in the right panel.",
+      "regression_files": [
+        "apps/server/src/mcp/McpHttpServer.test.ts",
+        "apps/server/src/mcp/toolkits/preview/handlers.test.ts",
+        "apps/server/src/preview/ServerBrowser.test.ts",
+        "apps/server/src/preview/ServerBrowserPage.test.ts",
+        "apps/web/src/components/preview/backgroundPreviewTabs.test.ts"
+      ]
+    },
+    {
+      "id": "long-thread-prompt-suggestions",
+      "commit": "55aa467ab585525aafde3a9d0acdcd07d6837e23",
+      "origin_commit": "fa8a5656ad3304718d8cc7f3cdd643d01361689d",
+      "source_branch": "osiris/live",
+      "behavior": "Keep prompt suggestions tracking the latest reply on long threads: skip synthetic wake messages, retain the newest turns when trimming conversation context, return no suggestion when work is done, bound thread reads, and run Claude suggestion generation outside the project cwd.",
+      "regression_files": [
+        "apps/server/src/orchestration-v2/ProviderSessionManager.test.ts",
+        "apps/server/src/textGeneration/ClaudeTextGeneration.test.ts",
+        "packages/provider-core/src/server/textGenerationUtils.test.ts"
+      ]
+    },
+    {
+      "id": "agent-cursor-codex-feel",
+      "commit": "55d4fa06918c43ff42029d7535d24cf0e8c7eec6",
+      "origin_commit": "8e2b79ad0812645df9ea3ec1d4bd6d4b22bab999",
+      "related_commits": [
+        "a1d926aee635895227ab6903b4c1a3daf53203fb",
+        "9c6b4e5fe18357093bcead0a45fa38ef1b7bb875",
+        "55d4fa06918c43ff42029d7535d24cf0e8c7eec6"
+      ],
+      "source_branch": "osiris/live",
+      "behavior": "Drive a shared gliding Codex-style agent browser cursor (packages/shared/agentCursor) across web, desktop overlay, mobile stream, and recording canvas; keep it visible while the agent holds the tab, dim on human takeover, bundle it into the sandboxed pick preload, and match the active theme and browser action.",
+      "regression_files": [
+        "packages/shared/src/agentCursor.test.ts",
+        "apps/server/src/preview/ServerBrowserPage.test.ts"
+      ]
+    },
+    {
+      "id": "skills-copilot-groups-and-editor",
+      "commit": "160610b82a62da667baf70b845b4450acb37e58d",
+      "origin_commit": "c81713ebdba640af0a96cfc0e7f6ece8fe3c8740",
+      "related_commits": [
+        "9f5bafda90431b42eb0b313b8427c6edf5576d1a",
+        "160610b82a62da667baf70b845b4450acb37e58d"
+      ],
+      "source_branch": "osiris/live",
+      "behavior": "Organize ScaleHQ Skills Copilot commands into 14 named groups while preserving exact shortcuts, and let both the desktop Manage UI and agents (via scripts/t3-skills.ts and desktop skillMenuStore IPC) apply live, reversible global and project skill-menu edits with undo history under ~/.config/t3-skills.",
+      "regression_files": [
+        "apps/web/src/components/chat/skillCopilot.test.ts"
+      ]
+    },
+    {
+      "id": "usage-limits-pace-lock",
+      "commit": "e713962c27aaed8ed2ae4a8bfa6dec742748864c",
+      "origin_commit": "807d3d00a44abdfd5bb372135f03e1685d353bbb",
+      "source_branch": "osiris/live",
+      "behavior": "Track per-account Usage Limits pace history in localStorage (t3code:limit-pace:v1), render per-account pace rows in pooled Limits, and detect weekly-spent blocked sessions (weeklyBlock) across Claude, Antigravity, and Codex so blocked sessions lock cleanly without distorting session pace.",
+      "regression_files": [
+        "apps/web/src/components/usage/usagePace.test.ts",
+        "packages/shared/src/usageLimits.test.ts"
+      ]
+    },
+    {
+      "id": "desktop-build-import-guard",
+      "commit": "cf4a9c5c4e09654b191a98addec0ba7d8ec2ce78",
+      "origin_commit": "e7cc3e76228c3d4be1ea0ed50dc8b8d45d8c16d8",
+      "source_branch": "osiris/live",
+      "behavior": "Add a Rolldown bundle guard (t3code:check-desktop-imports) in apps/desktop/vite.config.ts that fails packaged desktop builds if any main or preload chunk leaves an unresolved @t3tools/* workspace or effect import unbundled.",
+      "regression_files": []
+    },
+    {
+      "id": "speechify-read-aloud-and-prompt-accept",
+      "commit": "b368cddbc2b30577ea9e71b187e2fe8e7c7d7064",
+      "origin_commit": "7ad1771918eb088dc3a4e3fb1dcae81a56de6fda",
+      "source_branch": "osiris/live",
+      "behavior": "Upgrade Read Aloud to a Speechify-style floating player with voice picker and playback speeds from 0.5x to 4.5x (scaling client playback rate above upstream TTS bounds), and allow accepting an empty-composer prompt suggestion via Enter/Return or click in addition to Tab and ArrowRight.",
+      "regression_files": [
+        "packages/client-runtime/src/readAloud.test.ts",
+        "apps/web/src/components/chat/composerCommandKey.test.ts"
+      ]
+    },
+    {
+      "id": "isolated-background-browser-slots",
+      "commit": "cdbc2f9edc72ccf10ab1b9f1512b76b5ba335aff",
+      "origin_commit": "e799fe40a439d04b50e2e8a8283e0eebc377385a",
+      "source_branch": "osiris/live",
+      "behavior": "Reserve two extra server browser tab slots (BACKGROUND_TAB_RESERVE = 2) for fresh isolated background browser checks (SCA-169) so background runs at capacity can open a tab without closing or reclaiming an open user tab.",
+      "regression_files": [
+        "apps/server/src/preview/ServerBrowser.test.ts"
+      ]
+    },
+    {
+      "id": "voice-dictation-stall-and-read-aloud-footer",
+      "commit": "0cba92963f21511e9d1b58d612d81236fec71482",
+      "origin_commit": "c2a806a162f3a386ac73ac08f8c64f3c14f247c6",
+      "source_branch": "osiris/live",
+      "pull_request": "https://github.com/OsirisMedici/t3code/pull/8",
+      "behavior": "Prevent voice dictation hangs on stalled microphones with 10s abortable setup, auto-resuming suspended AudioContext, default-mic fallback on NotReadableError/AbortError, and 30s first-audio socket timeout; always show the finished reply footer and Read Aloud button on finished replies, send_to_user messages, and proposed plan cards.",
+      "regression_files": [
+        "apps/web/src/components/chat/MessagesTimeline.logic.test.ts",
+        "apps/web/src/speech/browserPcmCapture.browser.test.ts",
+        "apps/web/src/speech/requestMicrophone.test.ts"
+      ]
+    }
+  ],
+  "parked_experiments": [
+    {
+      "id": "composer-workflow-planning-and-loops",
+      "commit": "a08c651acf7d11bf6662a30265878e95e23ed8dd",
+      "source_branch": "build/local-6106012",
+      "parked_on": "2026-12-19",
+      "reason": "Intentionally kept out of daily Nightly builds per Osiris; reference-only branch experiment for composer workflow planning, model suggestions, and project feedback loops.",
+      "regression_files": [
+        "apps/web/src/components/chat/workflowPlan.test.ts",
+        "apps/web/src/components/ChatView.browser.test.tsx"
+      ]
     }
   ],
   "superseded_patches": [
@@ -95,5 +233,5 @@
       "reason": "Superseded upstream by chromeUserAgent and lowEntropyClientHints in apps/desktop/src/preview/BrowserSession.ts."
     }
   ],
-  "last_integration_commit": "e407a3bc9088de4cef1e78a03a7e1fdadbf4b692"
+  "last_integration_commit": "fcac382839a66ae3694683817a10d761c2089eb4"
 }

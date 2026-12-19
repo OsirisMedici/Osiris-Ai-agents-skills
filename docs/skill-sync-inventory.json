@@ -1905,6 +1905,19 @@
       }
     }
   },
+  "pr-sweep": {
+    "path": "skills/engineering/pr-sweep",
+    "files": {
+      "SKILL.md": {
+        "sha256": "ed98f17f94f89031ec38a03907347b7d096789ac6a7c303deed854d4046ea89a",
+        "executable": false
+      },
+      "agents/openai.yaml": {
+        "sha256": "9ede890d84792779c26aabc1fdfe183cdd0f565f9e7b7842100eff44b4c6a87b",
+        "executable": false
+      }
+    }
+  },
   "product-motion": {
     "path": "skills/creative/product-motion",
     "files": {
@@ -1970,6 +1983,19 @@
     "files": {
       "SKILL.md": {
         "sha256": "a0483432c346ddbd45353052cda31bbfbfb3a48f23bc90acc2db8d0aba75186e",
+        "executable": false
+      }
+    }
+  },
+  "resume-chats": {
+    "path": "skills/operations/resume-chats",
+    "files": {
+      "SKILL.md": {
+        "sha256": "c5c9f72b4e67748d0634c6ab98906c812edb3e427a2567aa9be2063078fe2f82",
+        "executable": false
+      },
+      "agents/openai.yaml": {
+        "sha256": "13f734f38d3905d94d125ac6454a99c47b617aa403016ab01df1c1988bc2894a",
         "executable": false
       }
     }
@@ -3748,6 +3774,19 @@
       }
     }
   },
+  "t3-contribute": {
+    "path": "skills/engineering/t3-contribute",
+    "files": {
+      "SKILL.md": {
+        "sha256": "a11af508b8252ab89148ddb5ec23c17dcfb50d372ecc42227923680d07e5b6dd",
+        "executable": false
+      },
+      "agents/openai.yaml": {
+        "sha256": "5ee62e8f448873f3015df613c0d1820c33ed9aff57c1592b02e172a449fa160e",
+        "executable": false
+      }
+    }
+  },
   "takeover": {
     "path": "skills/engineering/takeover",
     "files": {
@@ -3761,7 +3800,7 @@
     "path": "skills/operations/tasks-to-raven",
     "files": {
       "SKILL.md": {
-        "sha256": "84ab5e377fe2629dad4eef599b4bd6b861b5e8d38ffe3bae0b194f25f7d54ef8",
+        "sha256": "f3acb6342ecff9b813c528493964388e74e2974024cfdda710effb4d37683db8",
         "executable": false
       }
     }
@@ -4235,7 +4274,7 @@
     "path": "skills/operations/update-osiris-t3",
     "files": {
       "SKILL.md": {
-        "sha256": "29a5b1dd28c606d03eb8174433e21a4a01ee3a1c6f2864b0555647fc50c7d781",
+        "sha256": "e25a1381f1f002c2c7b2d9fe8091080f667eef909f861b6b9c21ca61e3ec47ca",
         "executable": false
       },
       "agents/openai.yaml": {
@@ -4243,15 +4282,23 @@
         "executable": false
       },
       "references/installation.md": {
-        "sha256": "3b3d9ee56c8b23c3dd0595581a7c5d96f3bf1bf213e260fa9f605eef15d30728",
+        "sha256": "1cf3bb8184a30a34ec06d3f040d4a95e575927afd64a31b5055f70331dcc4085",
         "executable": false
       },
       "references/patches.json": {
-        "sha256": "c739f5c9d43bc36c08b6491d706c56e266585ca165589bd5d885f5302613cf2e",
+        "sha256": "51486b2b07e9b650e9e19c6cf7c5d7986ba37a97182bd95c042152b551dfe7da",
         "executable": false
+      },
+      "scripts/repack_asar.py": {
+        "sha256": "d33ae2acc79aec751632e884357805916c5acfd4a34414e306c486cbfa0f1da5",
+        "executable": true
       },
       "scripts/status.py": {
         "sha256": "bc97185c8628abf21582c13a7993174d2877525966a0aff8912e5c1ef39487c8",
+        "executable": true
+      },
+      "scripts/verify_asar_markers.py": {
+        "sha256": "f8a461bd5e74206c6e49b4214e0f3f6c8d48a57aa5d5d28adc8d9350d4818f88",
         "executable": true
       }
     }
@@ -4312,6 +4359,19 @@
       },
       "references/profiles/radhika.md": {
         "sha256": "fd7469a673d68aa72b89e9b26f980e1276f45a6fac83326794a4c99014fe0d46",
+        "executable": false
+      }
+    }
+  },
+  "vet-pr": {
+    "path": "skills/engineering/vet-pr",
+    "files": {
+      "SKILL.md": {
+        "sha256": "626d3f38f8947b8df37c09ccb714ae31ab90d5d1aa5254086b174cfd6fc528d5",
+        "executable": false
+      },
+      "agents/openai.yaml": {
+        "sha256": "5d5e1ad3c82390a6db48c5607f208eb9f9f7835782f4ada222f1663a61365941",
         "executable": false
       }
     }
