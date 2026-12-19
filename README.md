@@ -57,7 +57,7 @@ What this does:
 ## Catalog
 
 <!-- skill-catalog:begin -->
-131 skills across 10 categories. Click **Open skill** to read its instructions and requirements.
+135 skills across 10 categories. Click **Open skill** to read its instructions and requirements.
 
 ### Creative and product design
 
@@ -117,11 +117,14 @@ What this does:
 | `nightly-ten` | Propose ten high-leverage product or workflow leaps from the current repo and chat, then build and verify approved ideas. | [Open skill](skills/engineering/nightly-ten/SKILL.md) |
 | `parallel-10` | Coordinate ten focused subagents in waves on one Ocean machine after a verified spec, verifier, and file-ownership map exist. | [Open skill](skills/engineering/parallel-10/SKILL.md) |
 | `pick-ui-library` | Choose a UI library after checking the project's existing dependencies and interaction needs. | [Open skill](skills/engineering/pick-ui-library/SKILL.md) |
+| `pr-sweep` | Rank a set of PRs by win and shipping risk with a three-model review panel and merge only the unanimous low-risk ones. | [Open skill](skills/engineering/pr-sweep/SKILL.md) |
 | `ship-live` | Deploy the intended release to its official app and verify the changed live workflow. | [Open skill](skills/engineering/ship-live/SKILL.md) |
 | `ship-to-95` | Benchmark delivered work against top reference apps and iterate until every dimension reaches at least 95 out of 100. | [Open skill](skills/engineering/ship-to-95/SKILL.md) |
 | `sol-loop` | Review code with a Sol reviewer, resolve substantive findings and recheck affected changes. | [Open skill](skills/engineering/sol-loop/SKILL.md) |
 | `spec` | Turn a rough idea or voice note into a sharp 4-Line Kickoff Card before editing code. | [Open skill](skills/engineering/spec/SKILL.md) |
+| `t3-contribute` | Package a verified T3 Code finding, bug report or fix so it follows the upstream contribution rules. | [Open skill](skills/engineering/t3-contribute/SKILL.md) |
 | `takeover` | Inspect and continue existing work on a pull request, branch or agent handoff. | [Open skill](skills/engineering/takeover/SKILL.md) |
+| `vet-pr` | Run a fast cross-model check on one PR with three blunt questions and return Merge, Simplify or Drop. | [Open skill](skills/engineering/vet-pr/SKILL.md) |
 | `visible-test` | Run a fast visible browser walkthrough of every changed feature and report verified pass or fail results. | [Open skill](skills/engineering/visible-test/SKILL.md) |
 
 ### Knowledge and research
@@ -194,6 +197,7 @@ These three older workflows are retained for reference. Use [creative](skills/cr
 | `power-list` | Build a focused work session from real solo tasks, ordered by momentum and estimated effort. | [Open skill](skills/operations/power-list/SKILL.md) |
 | `proof-of-work-log` | Write a structured proof log describing the work, outcome and supporting screenshots. | [Open skill](skills/operations/proof-of-work-log/SKILL.md) |
 | `refresh` | Move unfinished tasks above completed ones within each existing priority-list section. | [Open skill](skills/operations/refresh/SKILL.md) |
+| `resume-chats` | Find T3 Code chats stopped by a network drop, sleep or provider error and resume only the safe ones. | [Open skill](skills/operations/resume-chats/SKILL.md) |
 | `right-now` | Use the current time, planning calendar and live tasks to suggest useful next actions. | [Open skill](skills/operations/right-now/SKILL.md) |
 | `scalehq` | Audit and repair links between GitHub issues and the correct Feedback boards and tasks. | [Open skill](skills/operations/scalehq/SKILL.md) |
 | `send-confidence` | Score any client-facing or external deliverable from 0 to 100 with hard caps before sending. | [Open skill](skills/operations/send-confidence/SKILL.md) |
